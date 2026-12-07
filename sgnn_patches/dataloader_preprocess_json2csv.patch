@@ -1,0 +1,11 @@
+--- a/dataloader/preprocess/json2csv.py
++++ b/dataloader/preprocess/json2csv.py
+@@ -17,7 +17,7 @@
+ 
+ def get_received_value():
+     df = pd.read_csv('../../data/process/output_recevied_value.csv')
+-    df['output_address'] = df['output_address'].str.replace("[\\[\\'\\]]", '')
++    df['output_address'] = df['output_address'].str.replace("[\\[\\'\\]]", '', regex=True)
+     df.to_csv('../../data/process/output_recevied_value.csv', index=False)
+ 
+ 

@@ -1,0 +1,185 @@
+--- a/train/train_address.py
++++ b/train/train_address.py
+@@ -15,6 +15,10 @@
+ 
+ from dataloader.hetero_loader import get_hetero_train_test_loader
+ from dataloader.hyper_loader import get_hyper_train_test_loader
++# TASK03: loaders with a validation period
++from dataloader.hetero_loader import get_hetero_train_val_test_loader
++from dataloader.hyper_loader import get_hyper_train_val_test_loader
++from sklearn.metrics import average_precision_score
+ from error.NoModelError import NoModelError
+ from error.NoOptimError import NoOptimError
+ from train.get_class import addr_get
+@@ -33,13 +37,21 @@
+ # Load data
+ if model_name in ['SGNN_noHE_addr_att', 'SGNN_noHY_addr_att',
+                   'SGNN_addr_att', 'SGNN_addr_noAtt', 'MLP_addr']:
+-    hetero_train_loader, hetero_test_loader = get_hetero_train_test_loader(rs_NP_ratio)
+-    hyper_train_loader, hyper_test_loader = get_hyper_train_test_loader()  # train_mask val_mask test_mask
++    # TASK03: same loaders as released, plus the validation period (empty list under P1)
++    hetero_train_loader, hetero_val_loader, hetero_test_loader = get_hetero_train_val_test_loader(rs_NP_ratio)
++    hyper_train_loader, hyper_val_loader, hyper_test_loader = get_hyper_train_val_test_loader()  # train_mask val_mask test_mask
+ else:
+     hetero_train_loader = []
+     hetero_test_loader = []
+     hyper_train_loader = []
+     hyper_test_loader = []
++    # TASK03
++    hetero_val_loader = []
++    hyper_val_loader = []
++# TASK03: the validation loss is only computed when the protocol has a validation period (P2)
++has_val = len(hetero_val_loader) > 0
++print(f"[TASK03] protocol {protocol}, periods {periods}, model selection {model_selection}, "
++      f"train steps {len(hetero_train_loader)}, val steps {len(hetero_val_loader)}, test steps {len(hetero_test_loader)}", flush=True)
+ 
+ ###########################################
+ # Model and optimizer
+@@ -89,6 +101,10 @@
+ 
+ model_subfolder = gnns_hidden_str + "_" + mlp_hidden_str + "_" + fcs_hidden_str + "_t" + str(test_st) + str(
+     test_et) + "_s" + str(down_sampling) + str(rs_NP_ratio) + f"_f{str(int(hetero_edge_forward))}r{str(int(hetero_edge_reverse))}"
++# TASK03: P2 results go to their own folder (the P1 folder name is unchanged)
++if protocol != 'P1':
++    model_subfolder = model_subfolder + f"_{protocol}tr{periods['train'][0]}-{periods['train'][1]}" \
++                                        f"v{periods['val'][0]}-{periods['val'][1]}_{model_selection}"
+ 
+ 
+ model_result_filename = f'd{dropout}b{int(do_bn)}' \
+@@ -225,6 +241,37 @@
+         get_indicators(test_y.numpy(), test_y_pred.numpy())
+     return test_loss, test_acc, test_precision, test_recall, test_F1, test_AUC, batch_inference_times
+ 
++
++def evaluate(eval_model, hetero_loader_, hyper_loader_, mask_name, first_step):
++    # TASK03: loss and metrics of eval_model on the rows of mask_name ('val_mask' or 'test_mask'), computed exactly
++    # like test(), plus the per-row predictions (time step, row index in the step, label, P(illicit), prediction)
++    eval_model.eval()
++    loss_sum = 0
++    samples_num = 0
++    rows = []
++    with torch.no_grad():
++        for i in range(len(hetero_loader_)):
++            hetero_data = hetero_loader_[i].to(device)
++            hyper_data = hyper_loader_[i].to(device)
++            mask = hetero_data['address'][mask_name]
++            output_mask = eval_model(hetero_data=hetero_data, hyper_data=hyper_data)[mask]
++            y_mask = hetero_data['address'].y[mask]
++            if y_mask.size()[0] == 0:
++                continue
++            loss = criterion(output_mask, y_mask)
++            loss_sum += loss.item() * y_mask.size()[0]
++            samples_num += y_mask.size()[0]
++            prob = torch.softmax(output_mask, dim=1)[:, 1].detach().cpu().numpy()
++            rows.append(pd.DataFrame({'time_step': first_step + i,
++                                      'row': torch.where(mask)[0].detach().cpu().numpy(),
++                                      'y': y_mask.detach().cpu().numpy(),
++                                      'prob_illicit': prob,
++                                      'pred': output_mask.argmax(dim=1).detach().cpu().numpy()}))
++    preds = pd.concat(rows, ignore_index=True)
++    acc, precision, recall, F1, AUC = get_indicators(preds['y'].to_numpy(), preds['pred'].to_numpy())
++    AUPRC = average_precision_score(preds['y'].to_numpy(), preds['prob_illicit'].to_numpy())
++    return loss_sum / samples_num, acc, precision, recall, F1, AUC, AUPRC, preds
++
+ def print_epoch(epoch, train_loss, train_acc, train_precision, train_recall, train_F1, train_AUC,
+                 test_loss=0.0, test_acc=0.0, test_precision=None, test_recall=None, test_F1=None, test_AUC=0.0):
+     if not fastmode:
+@@ -253,6 +300,11 @@
+                "train_recall_pos", "train_recall_neg", "train_F1_pos", "train_F1_neg", "train_AUC",
+                "test_loss", "test_acc", "test_precision_pos", "test_precision_neg",
+                "test_recall_pos", "test_recall_neg", "test_F1_pos", "test_F1_neg", "test_AUC"]
++    # TASK03: validation columns (only when there is a validation period)
++    val_columns = ["val_loss", "val_acc", "val_precision_pos", "val_precision_neg",
++                   "val_recall_pos", "val_recall_neg", "val_F1_pos", "val_F1_neg", "val_AUC", "val_AUPRC"]
++    if has_val:
++        columns = columns + val_columns
+     results = pd.DataFrame(np.zeros(shape=(epochs, len(columns))), columns=columns)
+ 
+     results_dir = f"{result_path}/{model_folder}/results/{model_subfolder}"
+@@ -269,9 +321,21 @@
+ 
+     batch_train_times = [0] * len(hetero_train_loader)
+     batch_inference_times = [0] * len(hetero_test_loader)
++    # TASK03: the validation-loss rule runs side by side with the released test-loss rule
++    best_epoch_test_rule, best_model_test_rule = -1, None
++    best_epoch_val_rule, best_model_val_rule = -1, None
++    min_val_loss = float('inf')
+     for epoch in range(epochs):
+         evals, batch_train_times, batch_inference_times = train_epoch(epoch, batch_train_times, batch_inference_times)
+         results.iloc[epoch, 0] = epoch + 1
++        if has_val:
++            # TASK03: validation metrics of this epoch (the model is not changed by the evaluation)
++            val_loss, val_acc, val_precision, val_recall, val_F1, val_AUC, val_AUPRC, _ = \
++                evaluate(model, hetero_val_loader, hyper_val_loader, 'val_mask', periods['val'][0])
++            print(f'[Validation] Loss: {val_loss}, Accuracy: {val_acc}, Precision P: {val_precision[1]}, '
++                  f'Recall P: {val_recall[1]}, F1-score P: {val_F1[1]}, AUC {val_AUC}, AUPRC {val_AUPRC}', flush=True)
++            evals = tuple(evals) + (val_loss, val_acc, val_precision[1], val_precision[0], val_recall[1], val_recall[0],
++                                    val_F1[1], val_F1[0], val_AUC, val_AUPRC)
+         results.iloc[epoch, 1:] = evals
+ 
+         # save best_model
+@@ -279,6 +343,19 @@
+             best_epoch = epoch + 1
+             min_test_loss = evals[9]
+             best_model = copy.deepcopy(model)
++        # TASK03: validation-loss rule (evals[18] is the validation loss)
++        if has_val and epoch + 1 > min_epoch and evals[18] < min_val_loss:
++            best_epoch_val_rule = epoch + 1
++            min_val_loss = evals[18]
++            best_model_val_rule = copy.deepcopy(model)
++
++    # TASK03: keep the test-rule model, then make the model chosen by model_selection the saved "best" model
++    best_epoch_test_rule, best_model_test_rule = best_epoch, best_model
++    if model_selection == 'val_loss':
++        best_epoch, best_model = best_epoch_val_rule, best_model_val_rule
++    print(f"[TASK03] test-loss rule: epoch {best_epoch_test_rule} (test loss {min_test_loss}); "
++          f"validation-loss rule: epoch {best_epoch_val_rule} (validation loss {min_val_loss}); "
++          f"saved model ({model_selection}): epoch {best_epoch}", flush=True)
+ 
+     # average_train_times = [train_time / epochs for train_time in batch_train_times]
+     # average_inference_times = [inference_time / epochs for inference_time in batch_inference_times]
+@@ -302,9 +379,13 @@
+ 
+     best_result = results[results["epoch"] == best_epoch].to_numpy()[0][1:].tolist()
+     result.append(best_epoch)
+-    result.extend(best_result)
++    # TASK03: only the 18 released train/test columns go before result_end, so the columns stay aligned
++    result.extend(best_result[:18])
+     result.extend(result_end)
+     result.append(t_total)
++    if has_val:
++        # TASK03: extra fields after t_total (P2 only)
++        result.extend([protocol, model_selection, best_epoch_test_rule, best_epoch_val_rule] + best_result[18:])
+     writerow_csv(addr_total_results_path, result)
+ 
+     results.to_csv(
+@@ -319,6 +400,29 @@
+     print(results)
+     print(
+         f"best_epoch: {best_epoch}, min_test_loss: {min_test_loss}, best_result: {' '.join([str(br) for br in best_result])}")
++    print(f"t_total: {t_total}", flush=True)
++
++    if has_val:
++        # TASK03: save the test-rule model as well and write per-row predictions of both models on the
++        # validation and test periods (time step, row index in the step, label, P(illicit), prediction)
++        test_rule_path = f'{model_dir}/{model_result_filename}_testrule_{best_epoch_test_rule}.pth'
++        torch.save({'model': best_model_test_rule.state_dict()}, test_rule_path)
++        selection_rows = []
++        for rule, rule_epoch, rule_model in [('val_loss', best_epoch_val_rule, best_model_val_rule),
++                                             ('test_loss', best_epoch_test_rule, best_model_test_rule)]:
++            for split, h_loader, y_loader, mask_name, first_step in [
++                    ('val', hetero_val_loader, hyper_val_loader, 'val_mask', periods['val'][0]),
++                    ('test', hetero_test_loader, hyper_test_loader, 'test_mask', periods['test'][0])]:
++                s_loss, s_acc, s_precision, s_recall, s_F1, s_AUC, s_AUPRC, preds = \
++                    evaluate(rule_model, h_loader, y_loader, mask_name, first_step)
++                preds.to_csv(f'{results_dir}/{model_result_filename}_pred_{rule}_e{rule_epoch}_{split}.csv', index=False)
++                selection_rows.append({'rule': rule, 'epoch': rule_epoch, 'split': split, 'rows': len(preds),
++                                       'loss': s_loss, 'acc': s_acc, 'precision_pos': s_precision[1],
++                                       'recall_pos': s_recall[1], 'F1_pos': s_F1[1], 'AUC': s_AUC, 'AUPRC': s_AUPRC})
++        selection = pd.DataFrame(selection_rows)
++        selection.to_csv(f'{results_dir}/{model_result_filename}_selection.csv', index=False)
++        print("[TASK03] metrics of the models chosen by both rules:")
++        print(selection.to_string(index=False), flush=True)
+ 
+     # addr_get(model, criterion, model_path, hetero_train_loader, hetero_test_loader, hyper_train_loader,
+     #          hyper_test_loader)

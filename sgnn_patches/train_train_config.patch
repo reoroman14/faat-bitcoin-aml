@@ -1,0 +1,18 @@
+--- a/train/train_config.py
++++ b/train/train_config.py
+@@ -99,8 +99,13 @@
+ dataset_path = get_config('dataset')
+ down_sampling = dataset_path['Elliptic++']['down_sampling'] == str(True)
+ rs_NP_ratio = float(dataset_path['Elliptic++']['rs_NP_ratio'])
+-test_st = int(dataset_path['Elliptic++']['test_st'])
+-test_et = int(dataset_path['Elliptic++']['test_et'])
++# TASK03: the test period comes from the split protocol (P1: test_st/test_et as released, P2: p2_test_st/p2_test_et)
++from dataloader.protocol import get_protocol, get_periods, get_model_selection
++protocol = get_protocol()
++periods = get_periods()
++model_selection = get_model_selection()
++test_st = periods['test'][0]
++test_et = periods['test'][1]
+ 
+ # cuda
+ os.environ["CUDA_VISIBLE_DEVICES"] = ctd

@@ -1,0 +1,18 @@
+--- a/config/path.conf
++++ b/config/path.conf
+@@ -55,13 +55,13 @@
+ 
+ 
+ [addr0_tx_mean]
+-addr_feature_np_list = ./data/np/addr0_tx_mean/addr_feature_np_list.npz
++addr_feature_np_list = D:/BitcoinAML_SGNN/data/causal_features/addr_feature_np_list.npz
+ addr_class_np_list = ./data/np/addr0_tx_mean/addr_class_np_list.npz
+ tx_np_list = ./data/np/addr0_tx_mean/tx_np_list.npz
+ hyperedge_np_list  = ./data/np/addr0_tx_mean/hyperedge_np_list.npz
+ addr_edge_np_list = ./data/np/addr0_tx_mean/addr_edge_np_list.npz
+ idx_np_list = ./data/np/addr0_tx_mean/idx_np_list.npz
+-;time_step_size = ./data/np/addr0_tx_mean/time_step_size.csv
++time_step_size = ./data/np/addr0_tx_mean/time_step_size.csv
+ ;all_np_list = ./data/np/addr0_tx_mean/all_np_list.npz
+ ;hyperedge_index_np_list = ./data/np/addr0_tx_mean/hyperedge_index_np_list.npz
+ ;hyperedge_weight_np_list = ./data/np/addr0_tx_mean/hyperedge_weight_np_list.npz

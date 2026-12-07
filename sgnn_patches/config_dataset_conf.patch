@@ -1,0 +1,18 @@
+--- a/config/dataset.conf
++++ b/config/dataset.conf
+@@ -11,3 +11,15 @@
+ 
+ down_sampling = True
+ rs_NP_ratio = 5
++
++; TASK03: split protocol. P1 = released random split (keys above); P2 = temporal split (p2_* keys below).
++; The environment variable SGNN_PROTOCOL overrides this value.
++protocol = P2
++p2_train_st = 1
++p2_train_et = 30
++p2_val_st = 31
++p2_val_et = 34
++p2_test_st = 35
++p2_test_et = 49
++; TASK03: rule that picks the saved model under P2 (val_loss or test_loss). P1 always uses test_loss.
++p2_model_selection = val_loss

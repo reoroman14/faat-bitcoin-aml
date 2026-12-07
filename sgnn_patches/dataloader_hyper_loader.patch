@@ -1,0 +1,31 @@
+--- a/dataloader/hyper_loader.py
++++ b/dataloader/hyper_loader.py
+@@ -91,15 +91,22 @@
+ 
+ 
+ def get_hyper_train_test_loader():
+-    hyper_loader = dataloader()
+-    dataset_config = get_config('dataset')
+-    hyper_train_loader = \
+-        hyper_loader[int(dataset_config['Elliptic++']['train_st']) - 1:int(dataset_config['Elliptic++']['train_et'])]
+-    hyper_test_loader = \
+-        hyper_loader[int(dataset_config['Elliptic++']['test_st']) - 1:int(dataset_config['Elliptic++']['test_et'])]
++    # TASK03: kept for the released callers; the periods come from the protocol (P1: train_st..test_et as released)
++    hyper_train_loader, _, hyper_test_loader = get_hyper_train_val_test_loader()
+     return hyper_train_loader, hyper_test_loader
+ 
+ 
++def get_hyper_train_val_test_loader():
++    # TASK03: train, validation and test time steps; validation is [] when the protocol has no validation period (P1)
++    from dataloader.protocol import get_periods, slice_by_period
++    hyper_loader = dataloader()
++    periods = get_periods()
++    hyper_train_loader = slice_by_period(hyper_loader, periods['train'])
++    hyper_val_loader = slice_by_period(hyper_loader, periods['val'])
++    hyper_test_loader = slice_by_period(hyper_loader, periods['test'])
++    return hyper_train_loader, hyper_val_loader, hyper_test_loader
++
++
+ def sparse_mx_to_torch_sparse_tensor(sparse_mx):
+     """Convert a scipy sparse matrix to a torch sparse tensor."""
+     indices = torch.from_numpy(

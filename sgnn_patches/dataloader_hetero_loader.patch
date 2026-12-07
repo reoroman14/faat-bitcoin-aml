@@ -1,0 +1,120 @@
+--- a/dataloader/hetero_loader.py
++++ b/dataloader/hetero_loader.py
+@@ -19,6 +19,8 @@
+ from utils.config_utils import get_config
+ from utils.dataset_utils import get_tx_np_list, get_addr_feature_np_list, get_addr_class_np_list, get_addr_edge_np_list
+ from dataloader.sampling import address_down_sampling_mask
++# TASK03: split protocol (P1 released random split, P2 temporal split)
++from dataloader.protocol import get_protocol, get_periods, get_period_of_step, slice_by_period
+ 
+ def dataloader(rs_NP_ratio, seed=int(get_config_option("model", "gnn", "seed"))):
+     # setup_seed(seed)
+@@ -46,27 +48,43 @@
+     txs_pd_list = []
+     # addr_test_all_num = 0
+     batch_times = ["hetero_TG_building_time"]
++    # TASK03: P1 keeps the released code path unchanged (same calls, same order of random draws)
++    protocol = get_protocol()
++    print(f"[TASK03] split protocol: {protocol}, periods: {get_periods()}", flush=True)
+     for i in tqdm(range(int(get_config('dataset')['Elliptic++']['time_steps'])), desc='Hetero Data List: '):
+         start_time = time.time()
+ 
+         data = HeteroData()
+         addr_classes_i = addr_classes_list[i][:, 1].astype(int)
+         txs_classes_i = txs_classes_list[i][:, 1].astype(int)
+-        txs_train_mask, txs_test_mask = get_tx_mask(txs_classes_i)
++        if protocol == 'P1':
++            txs_train_mask, txs_test_mask = get_tx_mask(txs_classes_i)
++        else:
++            # TASK03 P2: all labelled transactions of the step go to the period of the step
++            period = get_period_of_step(i + 1)
++            txs_train_mask, txs_val_mask, txs_test_mask = get_period_masks(txs_classes_i, period)
+ 
+         data['address'].x = torch.Tensor(scaler.fit_transform(np.ones((len(addr_classes_list[i]), 1), dtype=float))) \
+             if address_tx_no_feature \
+             else torch.Tensor(scaler.fit_transform(
+             addr_features_list[i][:, address_feature_start:]))  # [num_papers, num_features_address]
+         data['address'].y = torch.LongTensor(addr_classes_i)
+-        # print("train:")
+-        addr_train_mask = get_addr_mask(addr_classes_list[i], txs_classes_list[i], txs_train_mask)
+-        # print("test:")
+-        addr_test_mask = get_addr_mask(addr_classes_list[i], txs_classes_list[i], txs_test_mask)
+-        # print(sum(addr_test_mask == 1))
+-        # addr_test_all_num += sum(addr_test_mask == 1)
+-        addr_train_mask = address_down_sampling_mask(rs_NP_ratio, addr_classes_i, addr_train_mask)
+-        assert all(addr_classes_i[addr_train_mask | addr_test_mask] != 3), "class should not equal 3"
++        if protocol == 'P1':
++            # print("train:")
++            addr_train_mask = get_addr_mask(addr_classes_list[i], txs_classes_list[i], txs_train_mask)
++            # print("test:")
++            addr_test_mask = get_addr_mask(addr_classes_list[i], txs_classes_list[i], txs_test_mask)
++            # print(sum(addr_test_mask == 1))
++            # addr_test_all_num += sum(addr_test_mask == 1)
++            addr_train_mask = address_down_sampling_mask(rs_NP_ratio, addr_classes_i, addr_train_mask)
++            assert all(addr_classes_i[addr_train_mask | addr_test_mask] != 3), "class should not equal 3"
++        else:
++            # TASK03 P2: all labelled addresses of the step go to the period of the step;
++            # down-sampling (same function and ratio) only changes the train mask, which is empty outside the train period
++            addr_train_mask, addr_val_mask, addr_test_mask = get_period_masks(addr_classes_i, period)
++            addr_train_mask = address_down_sampling_mask(rs_NP_ratio, addr_classes_i, addr_train_mask)
++            assert all(addr_classes_i[addr_train_mask | addr_val_mask | addr_test_mask] != 3), "class should not equal 3"
++            data['address'].val_mask = torch.BoolTensor(addr_val_mask)
+         data['address'].train_mask = torch.BoolTensor(addr_train_mask)
+         data['address'].test_mask = torch.BoolTensor(addr_test_mask)
+ 
+@@ -77,6 +95,9 @@
+         txs_train_mask = address_down_sampling_mask(rs_NP_ratio, txs_classes_i, txs_train_mask)
+         data['transaction'].train_mask = torch.BoolTensor(txs_train_mask)
+         data['transaction'].test_mask = torch.BoolTensor(txs_test_mask)
++        if protocol != 'P1':
++            # TASK03 P2: validation mask of the transactions
++            data['transaction'].val_mask = torch.BoolTensor(txs_val_mask)
+         data['transaction'].txId = torch.LongTensor(txs_classes_list[i][:, 0])
+ 
+         if hetero_edge_reverse:
+@@ -133,15 +154,21 @@
+     return datas
+ 
+ def get_hetero_train_test_loader(rs_NP_ratio):
+-    hetero_loader = dataloader(rs_NP_ratio)
+-    dataset_config = get_config('dataset')
+-    hetero_train_loader = hetero_loader[
+-                          int(dataset_config['Elliptic++']['train_st'])-1:int(dataset_config['Elliptic++']['train_et'])]
+-    hetero_test_loader = hetero_loader[
+-                         int(dataset_config['Elliptic++']['test_st'])-1:int(dataset_config['Elliptic++']['test_et'])]
++    # TASK03: kept for the released callers; the periods come from the protocol (P1: train_st..test_et as released)
++    hetero_train_loader, _, hetero_test_loader = get_hetero_train_val_test_loader(rs_NP_ratio)
+     return hetero_train_loader, hetero_test_loader
+ 
+ 
++def get_hetero_train_val_test_loader(rs_NP_ratio):
++    # TASK03: train, validation and test time steps; validation is [] when the protocol has no validation period (P1)
++    hetero_loader = dataloader(rs_NP_ratio)
++    periods = get_periods()
++    hetero_train_loader = slice_by_period(hetero_loader, periods['train'])
++    hetero_val_loader = slice_by_period(hetero_loader, periods['val'])
++    hetero_test_loader = slice_by_period(hetero_loader, periods['test'])
++    return hetero_train_loader, hetero_val_loader, hetero_test_loader
++
++
+ def get_tensor_bytes(tensor):
+     return tensor.numel() * tensor.element_size()
+ 
+@@ -230,6 +257,17 @@
+     return train_mask, test_mask
+ 
+ 
++def get_period_masks(classes, period):
++    # TASK03 P2: every labelled node (class != 3) of a time step is put into the mask of the period
++    # ('train', 'val' or 'test') of that time step; no random sampling of nodes, unknown nodes stay unlabelled
++    labelled = classes != 3
++    empty = np.full(classes.shape, False, dtype=bool)
++    train_mask = labelled.copy() if period == 'train' else empty.copy()
++    val_mask = labelled.copy() if period == 'val' else empty.copy()
++    test_mask = labelled.copy() if period == 'test' else empty.copy()
++    return train_mask, val_mask, test_mask
++
++
+ if __name__ == '__main__':
+     # get_data_size(rs_NP_ratio=5)
+     # get_hetero_train_test_loader(rs_NP_ratio=5)

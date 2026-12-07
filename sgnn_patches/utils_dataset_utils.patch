@@ -1,0 +1,30 @@
+--- a/utils/dataset_utils.py
++++ b/utils/dataset_utils.py
+@@ -75,18 +75,19 @@
+     # np.savez(addr_np_list_path,
+     #          addr_features_list=addr_features_list, addr_classes_list=addr_classes_list)
+     # np.savez(addr_feature_np_list_path, addr_features_list=addr_features_list)
+-    np.savez(addr_feature_np_list_path, addr_features_train_list=addr_features_list[:34],
+-             addr_features_test_list=addr_features_list[34:])
+-    np.savez(addr_class_np_list_path, addr_classes_list=addr_classes_list)
++    # TASK02 FIX: numpy >= 1.24 cannot build an array from ragged lists implicitly, so each list is wrapped as np.array(list, dtype=object)
++    np.savez(addr_feature_np_list_path, addr_features_train_list=np.array(addr_features_list[:34], dtype=object),
++             addr_features_test_list=np.array(addr_features_list[34:], dtype=object))
++    np.savez(addr_class_np_list_path, addr_classes_list=np.array(addr_classes_list, dtype=object))
+     np.savez(tx_np_list_path,
+-             txs_features_list=txs_features_list, txs_classes_list=txs_classes_list, txs_edges_list=txs_edges_list)
++             txs_features_list=np.array(txs_features_list, dtype=object), txs_classes_list=np.array(txs_classes_list, dtype=object), txs_edges_list=np.array(txs_edges_list, dtype=object))
+     np.savez(hyperedge_np_list_path,
+-             hyperedge_index_list=hyperedge_index_list, hyperedge_weight_list=hyperedge_weight_list)
++             hyperedge_index_list=np.array(hyperedge_index_list, dtype=object), hyperedge_weight_list=np.array(hyperedge_weight_list, dtype=object))
+     # np.savez(hyperedge_index_np_list_path, hyperedge_index_list=hyperedge_index_list)
+     # np.savez(hyperedge_weight_np_list_path, hyperedge_weight_list=hyperedge_weight_list)
+-    np.savez(addr_edge_np_list_path, addrTxValue_list=addrTxValue_list, txAddrValue_list=txAddrValue_list,
+-             addr_edge_index_list=addr_edge_index_list)
+-    np.savez(idx_np_list_path, addr_idx_list=addr_idx_list, txs_idx_list=txs_idx_list)
++    np.savez(addr_edge_np_list_path, addrTxValue_list=np.array(addrTxValue_list, dtype=object), txAddrValue_list=np.array(txAddrValue_list, dtype=object),
++             addr_edge_index_list=np.array(addr_edge_index_list, dtype=object))
++    np.savez(idx_np_list_path, addr_idx_list=np.array(addr_idx_list, dtype=object), txs_idx_list=np.array(txs_idx_list, dtype=object))
+ 
+     addr_feature_data = np.load(addr_feature_np_list_path, allow_pickle=True)
+     addr_class_data = np.load(addr_class_np_list_path, allow_pickle=True)
