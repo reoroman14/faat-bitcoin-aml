@@ -1,0 +1,115 @@
+quantity,model,level,set,estimate,ci_low,ci_high
+recall after attack,V2_x4,0.5%,(a) non-adaptive,0.5285904315802739,0.3225919374432309,0.7016799002559264
+recall after attack,V2_x4,0.5%,(b) with the task-14 attacks,0.4667678491672389,0.2417720210810914,0.6450552673732575
+recall after attack,V2_x4,0.5%,(c) with the second generation,0.3936771003198023,0.13763376300857003,0.5970441599203821
+recall after attack,V2_x4,0.5%,(d) all attacks,0.3936771003198023,0.13763376300857003,0.5970441599203821
+recall after attack,V2_x4,0.5%,(a) non-adaptive [<=10],0.5548365160710171,0.35087755479842964,0.7253726813404501
+recall after attack,V2_x4,0.5%,(b) with the task-14 attacks [<=10],0.517187305436192,0.3169421495409724,0.6999623556922404
+recall after attack,V2_x4,0.5%,(c) with the second generation [<=10],0.517187305436192,0.3169421495409724,0.6999623556922404
+recall after attack,V2_x4,0.5%,(d) all attacks [<=10],0.5045652917925856,0.30315573740251883,0.6893863481413545
+change of recall after attack,V2_x4,0.5%,(b) minus (a),-0.061822582413034954,-0.17322473713837036,-0.015835291908411264
+change of recall after attack,V2_x4,0.5%,(c) minus (b),-0.0730907488474366,-0.17420387178133756,-0.012085810036770226
+change of recall after attack,V2_x4,0.5%,(d) minus (c),0.0,0.0,0.0
+recall after attack,V2_x4,1%,(a) non-adaptive,0.5777355324925632,0.3816495607888922,0.7441387608914974
+recall after attack,V2_x4,1%,(b) with the task-14 attacks,0.4958617893919853,0.2736395338745288,0.6783071698752402
+recall after attack,V2_x4,1%,(c) with the second generation,0.42032395381770854,0.17733904101396142,0.6299788956543039
+recall after attack,V2_x4,1%,(d) all attacks,0.42032395381770854,0.17733904101396142,0.6299788956543039
+recall after attack,V2_x4,1%,(a) non-adaptive [<=10],0.5923739926771633,0.3996841630394693,0.762825018718591
+recall after attack,V2_x4,1%,(b) with the task-14 attacks [<=10],0.5756119675579291,0.3837628000514671,0.750686558783517
+recall after attack,V2_x4,1%,(c) with the second generation [<=10],0.5756119675579291,0.3837628000514671,0.750686558783517
+recall after attack,V2_x4,1%,(d) all attacks [<=10],0.5756119675579291,0.3837628000514671,0.750686558783517
+change of recall after attack,V2_x4,1%,(b) minus (a),-0.08187374310057788,-0.18266118490769306,-0.028328582492802228
+change of recall after attack,V2_x4,1%,(c) minus (b),-0.07553783557427673,-0.15722317089721302,-0.01553016387524424
+change of recall after attack,V2_x4,1%,(d) minus (c),0.0,0.0,0.0
+recall after attack,V2_x4,2%,(a) non-adaptive,0.58775722585199,0.39638415778863273,0.7596679911111464
+recall after attack,V2_x4,2%,(b) with the task-14 attacks,0.5452512150401858,0.34544927570646783,0.7254511671269961
+recall after attack,V2_x4,2%,(c) with the second generation,0.4796921573350002,0.25130598072084165,0.6923999524874086
+recall after attack,V2_x4,2%,(d) all attacks,0.4796921573350002,0.25130598072084165,0.6923999524874086
+recall after attack,V2_x4,2%,(a) non-adaptive [<=10],0.5981162410487515,0.4074938317062729,0.7737810511671092
+recall after attack,V2_x4,2%,(b) with the task-14 attacks [<=10],0.5875234295202442,0.3992538586567327,0.765101454625169
+recall after attack,V2_x4,2%,(c) with the second generation [<=10],0.5875234295202442,0.3992538586567327,0.765101454625169
+recall after attack,V2_x4,2%,(d) all attacks [<=10],0.5875234295202442,0.3992538586567327,0.765101454625169
+change of recall after attack,V2_x4,2%,(b) minus (a),-0.04250601081180416,-0.09925735642435554,-0.009126697766108362
+change of recall after attack,V2_x4,2%,(c) minus (b),-0.06555905770518561,-0.14417697650389258,-0.006630392812162655
+change of recall after attack,V2_x4,2%,(d) minus (c),0.0,0.0,0.0
+recall after attack,V2_r2 alone,0.5%,(a) non-adaptive,0.4534309689076025,0.24414117532516275,0.6484421064494333
+recall after attack,V2_r2 alone,0.5%,(b) with the task-14 attacks,0.3267855461339348,0.08084377105286754,0.5502025305492779
+recall after attack,V2_r2 alone,0.5%,(c) with the second generation,0.13885163444841103,0.01271337957955858,0.3654042375719729
+recall after attack,V2_r2 alone,0.5%,(d) all attacks,0.13885163444841103,0.01271337957955858,0.3654042375719729
+recall after attack,V2_r2 alone,0.5%,(a) non-adaptive [<=10],0.5172267423044286,0.3244537135574175,0.7033743404899766
+recall after attack,V2_r2 alone,0.5%,(b) with the task-14 attacks [<=10],0.5039429203491907,0.309419013352445,0.6953237778771232
+recall after attack,V2_r2 alone,0.5%,(c) with the second generation [<=10],0.5039429203491907,0.309419013352445,0.6953237778771232
+recall after attack,V2_r2 alone,0.5%,(d) all attacks [<=10],0.49395099500700695,0.29440175157515913,0.6843664194137803
+change of recall after attack,V2_r2 alone,0.5%,(b) minus (a),-0.1266454227736677,-0.24824522027295665,-0.054780826607423984
+change of recall after attack,V2_r2 alone,0.5%,(c) minus (b),-0.18793391168552376,-0.38478421539472474,-0.02484987442075534
+change of recall after attack,V2_r2 alone,0.5%,(d) minus (c),0.0,0.0,0.0
+recall after attack,V2_r2 alone,1%,(a) non-adaptive,0.490421312820134,0.28858963777049246,0.6779902943765179
+recall after attack,V2_r2 alone,1%,(b) with the task-14 attacks,0.35146381627332146,0.10538807895673277,0.5597478712373208
+recall after attack,V2_r2 alone,1%,(c) with the second generation,0.2750644971276458,0.057915552469369525,0.48186180070998486
+recall after attack,V2_r2 alone,1%,(d) all attacks,0.2750644971276458,0.057915552469369525,0.48186180070998486
+recall after attack,V2_r2 alone,1%,(a) non-adaptive [<=10],0.5651329656774712,0.3784667833435832,0.7478424026789172
+recall after attack,V2_r2 alone,1%,(b) with the task-14 attacks [<=10],0.5501068965918288,0.365351315535948,0.7366311590619693
+recall after attack,V2_r2 alone,1%,(c) with the second generation [<=10],0.5501068965918288,0.365351315535948,0.7366311590619693
+recall after attack,V2_r2 alone,1%,(d) all attacks [<=10],0.5442133881738503,0.3498228447335694,0.7246330510970092
+change of recall after attack,V2_r2 alone,1%,(b) minus (a),-0.13895749654681255,-0.2870910827885535,-0.05530278483645238
+change of recall after attack,V2_r2 alone,1%,(c) minus (b),-0.07639931914567566,-0.15709206620733127,-0.006933783172359385
+change of recall after attack,V2_r2 alone,1%,(d) minus (c),0.0,0.0,0.0
+recall after attack,V2_r2 alone,2%,(a) non-adaptive,0.5498949881052211,0.3641056650333028,0.7283254483564721
+recall after attack,V2_r2 alone,2%,(b) with the task-14 attacks,0.4479244565905923,0.18159484038201668,0.6290419313286787
+recall after attack,V2_r2 alone,2%,(c) with the second generation,0.367185663121359,0.13375297678455061,0.5585971327250687
+recall after attack,V2_r2 alone,2%,(d) all attacks,0.367185663121359,0.13375297678455061,0.5585971327250687
+recall after attack,V2_r2 alone,2%,(a) non-adaptive [<=10],0.6020705361398174,0.42154499281171975,0.7812726071774175
+recall after attack,V2_r2 alone,2%,(b) with the task-14 attacks [<=10],0.5742044172563782,0.3843164688837232,0.7573611088359209
+recall after attack,V2_r2 alone,2%,(c) with the second generation [<=10],0.5742044172563782,0.3843164688837232,0.7573611088359209
+recall after attack,V2_r2 alone,2%,(d) all attacks [<=10],0.5742044172563782,0.3843164688837232,0.7573611088359209
+change of recall after attack,V2_r2 alone,2%,(b) minus (a),-0.10197053151462876,-0.291653387342962,-0.04715196990667435
+change of recall after attack,V2_r2 alone,2%,(c) minus (b),-0.08073879346923335,-0.13251191829228506,-0.013861198160121711
+change of recall after attack,V2_r2 alone,2%,(d) minus (c),0.0,0.0,0.0
+recall after attack,CS-XGB,0.5%,(a) non-adaptive,0.0,0.0,0.0
+recall after attack,CS-XGB,0.5%,(b) with the task-14 attacks,0.0,0.0,0.0
+recall after attack,CS-XGB,0.5%,(d) all attacks,0.0,0.0,0.0
+recall after attack,CS-XGB,0.5%,(a) non-adaptive [<=10],0.014134979096157671,0.0,0.043381677423054155
+recall after attack,CS-XGB,0.5%,(b) with the task-14 attacks [<=10],0.014134979096157671,0.0,0.043381677423054155
+recall after attack,CS-XGB,0.5%,(d) all attacks [<=10],0.0,0.0,0.0
+change of recall after attack,CS-XGB,0.5%,(b) minus (a),0.0,0.0,0.0
+change of recall after attack,CS-XGB,0.5%,(d) minus (b),0.0,0.0,0.0
+recall after attack,CS-XGB,1%,(a) non-adaptive,0.0,0.0,0.0
+recall after attack,CS-XGB,1%,(b) with the task-14 attacks,0.0,0.0,0.0
+recall after attack,CS-XGB,1%,(d) all attacks,0.0,0.0,0.0
+recall after attack,CS-XGB,1%,(a) non-adaptive [<=10],0.024402641466276406,0.0,0.07378284577854277
+recall after attack,CS-XGB,1%,(b) with the task-14 attacks [<=10],0.024402641466276406,0.0,0.07378284577854277
+recall after attack,CS-XGB,1%,(d) all attacks [<=10],0.0,0.0,0.0
+change of recall after attack,CS-XGB,1%,(b) minus (a),0.0,0.0,0.0
+change of recall after attack,CS-XGB,1%,(d) minus (b),0.0,0.0,0.0
+recall after attack,CS-XGB,2%,(a) non-adaptive,0.0,0.0,0.0
+recall after attack,CS-XGB,2%,(b) with the task-14 attacks,0.0,0.0,0.0
+recall after attack,CS-XGB,2%,(d) all attacks,0.0,0.0,0.0
+recall after attack,CS-XGB,2%,(a) non-adaptive [<=10],0.05869565654554705,0.0066845696404816,0.30126941106857363
+recall after attack,CS-XGB,2%,(b) with the task-14 attacks [<=10],0.05321631605724778,0.002777578251740014,0.2951745605258972
+recall after attack,CS-XGB,2%,(d) all attacks [<=10],0.03650932981014606,0.0,0.09861373714883509
+change of recall after attack,CS-XGB,2%,(b) minus (a),0.0,0.0,0.0
+change of recall after attack,CS-XGB,2%,(d) minus (b),0.0,0.0,0.0
+difference of recall after attack,V2_x4 minus V2_r2 alone,0.5%,(a) non-adaptive,0.07515946267267137,-0.017990326283847825,0.18578055005414887
+difference of recall after attack,V2_x4 minus V2_r2 alone,0.5%,(b) with the task-14 attacks,0.1399823030333041,0.028290493558096392,0.2647766526884272
+difference of recall after attack,V2_x4 minus V2_r2 alone,0.5%,(c) with the second generation,0.25482546587139127,0.05079884456030691,0.4537100380844153
+difference of recall after attack,V2_x4 minus V2_r2 alone,0.5%,(d) all attacks,0.25482546587139127,0.05079884456030691,0.4537100380844153
+difference of recall after attack,V2_x4 minus V2_r2 alone,0.5%,(a) non-adaptive [<=10],0.03760977376658858,-0.044071660764964125,0.11813900143416896
+difference of recall after attack,V2_x4 minus V2_r2 alone,0.5%,(b) with the task-14 attacks [<=10],0.01324438508700121,-0.06848568650102524,0.10064914958085357
+difference of recall after attack,V2_x4 minus V2_r2 alone,0.5%,(c) with the second generation [<=10],0.01324438508700121,-0.06848568650102524,0.10064914958085357
+difference of recall after attack,V2_x4 minus V2_r2 alone,0.5%,(d) all attacks [<=10],0.010614296785578625,-0.07608249547282966,0.10872531136488682
+difference of recall after attack,V2_x4 minus V2_r2 alone,1%,(a) non-adaptive,0.08731421967242914,0.011639111321497201,0.19341028157046178
+difference of recall after attack,V2_x4 minus V2_r2 alone,1%,(b) with the task-14 attacks,0.1443979731186638,0.04741868291517847,0.28994833482647175
+difference of recall after attack,V2_x4 minus V2_r2 alone,1%,(c) with the second generation,0.14525945669006274,-0.007323089689567968,0.31340498041927317
+difference of recall after attack,V2_x4 minus V2_r2 alone,1%,(d) all attacks,0.14525945669006274,-0.007323089689567968,0.31340498041927317
+difference of recall after attack,V2_x4 minus V2_r2 alone,1%,(a) non-adaptive [<=10],0.02724102699969211,-0.01092884574968799,0.07791044343682398
+difference of recall after attack,V2_x4 minus V2_r2 alone,1%,(b) with the task-14 attacks [<=10],0.02550507096610033,-0.01444218119228096,0.07793088945470954
+difference of recall after attack,V2_x4 minus V2_r2 alone,1%,(c) with the second generation [<=10],0.02550507096610033,-0.01444218119228096,0.07793088945470954
+difference of recall after attack,V2_x4 minus V2_r2 alone,1%,(d) all attacks [<=10],0.03139857938407875,-0.010470077705705929,0.1175938693182287
+difference of recall after attack,V2_x4 minus V2_r2 alone,2%,(a) non-adaptive,0.03786223774676889,-0.027170778165845556,0.11922617825817107
+difference of recall after attack,V2_x4 minus V2_r2 alone,2%,(b) with the task-14 attacks,0.09732675844959349,0.028677652883614006,0.292056435566774
+difference of recall after attack,V2_x4 minus V2_r2 alone,2%,(c) with the second generation,0.11250649421364123,-0.012607689686872692,0.3064582695488661
+difference of recall after attack,V2_x4 minus V2_r2 alone,2%,(d) all attacks,0.11250649421364123,-0.012607689686872692,0.3064582695488661
+difference of recall after attack,V2_x4 minus V2_r2 alone,2%,(a) non-adaptive [<=10],-0.003954295091065929,-0.045583227216334087,0.02833899102642386
+difference of recall after attack,V2_x4 minus V2_r2 alone,2%,(b) with the task-14 attacks [<=10],0.013319012263866004,-0.0330151409609293,0.0750115511030051
+difference of recall after attack,V2_x4 minus V2_r2 alone,2%,(c) with the second generation [<=10],0.013319012263866004,-0.0330151409609293,0.0750115511030051
+difference of recall after attack,V2_x4 minus V2_r2 alone,2%,(d) all attacks [<=10],0.013319012263866004,-0.0330151409609293,0.0750115511030051
