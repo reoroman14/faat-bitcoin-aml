@@ -1,0 +1,60 @@
+step5_s4_cpu|tools/task10/run_s4.py s4 v2r2,csxgb,xgb,rf,sage data/robust/targets/sample.csv 7
+step7_a1_fit|tools/task10/run_greedy.py a1_fit v2a:V2A_r0.json data/review/targets/fit_v2a_r0.csv 5,10 5
+step7_train_r1|tools/task10/train_v2.py addr 1
+step7_targets_r1|tools/task10/make_targets.py fit v2a:V2A_r1.json fit_v2a_r1.csv
+step7_a2_fit|tools/task10/run_greedy.py a2_fit v2a:V2A_r1.json data/review/targets/fit_v2a_r1.csv 5,10 5
+step7_train_r2|tools/task10/train_v2.py addr 2
+step7_thr|tools/task10/thresholds.py addr12 'V2A FAAT r1=v2a_r1=v2a:V2A_r1.json' 'V2A FAAT=v2a_r2=v2a:V2A_r2.json'
+step7_targets_v2a_r0|tools/task10/make_targets.py within data/robust/targets/sample.csv v2a:V2A_r0.json s_v2a_r0.csv
+step7_v2a_r0_S1|tools/task10/run_attacks.py v2a_r0_S1_K10 v2a:V2A_r0.json S1 data/review/targets/s_v2a_r0.csv 10 5 --floor auto
+step7_v2a_r0_S2|tools/task10/run_attacks.py v2a_r0_S2_K10 v2a:V2A_r0.json S2 data/review/targets/s_v2a_r0.csv 10 5 --floor auto
+step7_v2a_r0_S3|tools/task10/run_attacks.py v2a_r0_S3_K10 v2a:V2A_r0.json S3 data/review/targets/s_v2a_r0.csv 10 5 --floor auto
+step7_targets_v2a_r2|tools/task10/make_targets.py within data/robust/targets/sample.csv v2a:V2A_r2.json s_v2a_r2.csv
+step7_v2a_r2_S1|tools/task10/run_attacks.py v2a_r2_S1_K10 v2a:V2A_r2.json S1 data/review/targets/s_v2a_r2.csv 10 5 --floor auto
+step7_v2a_r2_S2|tools/task10/run_attacks.py v2a_r2_S2_K10 v2a:V2A_r2.json S2 data/review/targets/s_v2a_r2.csv 10 5 --floor auto
+step7_v2a_r2_S3|tools/task10/run_attacks.py v2a_r2_S3_K10 v2a:V2A_r2.json S3 data/review/targets/s_v2a_r2.csv 10 5 --floor auto
+step9a_u1_fit|tools/task10/run_unconstrained.py u1_fit v2:V2_r0.json data/review/targets/fit_v2_r0.csv 5
+step9a_train_r1|tools/task10/train_v2.py fs 1
+step9a_targets_r1|tools/task10/make_targets.py fit v2n:V2FS_r1.json fit_v2fs_r1.csv
+step9a_u2_fit|tools/task10/run_unconstrained.py u2_fit v2n:V2FS_r1.json data/review/targets/fit_v2fs_r1.csv 5
+step9a_train_r2|tools/task10/train_v2.py fs 2
+step9a_thr|tools/task10/thresholds.py fs 'V2 feature-space AT r1=v2fs_r1=v2n:V2FS_r1.json' 'V2 feature-space AT=v2fs_r2=v2n:V2FS_r2.json'
+step9a_targets|tools/task10/make_targets.py within data/robust/targets/sample.csv v2n:V2FS_r2.json s_v2fs_r2.csv
+step9a_v2fs_r2_S1|tools/task10/run_attacks.py v2fs_r2_S1_K10 v2n:V2FS_r2.json S1 data/review/targets/s_v2fs_r2.csv 10 5 --floor auto
+step9a_v2fs_r2_S2|tools/task10/run_attacks.py v2fs_r2_S2_K10 v2n:V2FS_r2.json S2 data/review/targets/s_v2fs_r2.csv 10 5 --floor auto
+step9a_v2fs_r2_S3|tools/task10/run_attacks.py v2fs_r2_S3_K10 v2n:V2FS_r2.json S3 data/review/targets/s_v2fs_r2.csv 10 5 --floor auto
+step8_t2_v2r2_S1|tools/task10/run_attacks.py t2_v2r2_S1_K10 v2:V2_r2.json S1 data/review/targets/t2_v2r2.csv 10 5 --floor auto
+step8_t2_csxgb_S1|tools/task10/run_attacks.py t2_csxgb_S1_K10 v2:V2_r0.json S1 data/review/targets/t2_csxgb.csv 10 5 --floor auto
+step8_t2_sage_S1|tools/task10/run_attacks.py t2_sage_S1_K10 sage:1 S1 data/review/targets/t2_sage.csv 10 5 --floor auto
+step8_t2_v2r2_S2|tools/task10/run_attacks.py t2_v2r2_S2_K10 v2:V2_r2.json S2 data/review/targets/t2_v2r2.csv 10 5 --floor auto
+step8_t2_csxgb_S2|tools/task10/run_attacks.py t2_csxgb_S2_K10 v2:V2_r0.json S2 data/review/targets/t2_csxgb.csv 10 5 --floor auto
+step8_t2_sage_S2|tools/task10/run_attacks.py t2_sage_S2_K10 sage:1 S2 data/review/targets/t2_sage.csv 10 5 --floor auto
+step8_t3_v2r2_S1|tools/task10/run_attacks.py t3_v2r2_S1_K10 v2:V2_r2.json S1 data/review/targets/t3_v2r2.csv 10 5 --floor auto
+step8_t3_csxgb_S1|tools/task10/run_attacks.py t3_csxgb_S1_K10 v2:V2_r0.json S1 data/review/targets/t3_csxgb.csv 10 5 --floor auto
+step8_t3_sage_S1|tools/task10/run_attacks.py t3_sage_S1_K10 sage:1 S1 data/review/targets/t3_sage.csv 10 5 --floor auto
+step8_t3_v2r2_S2|tools/task10/run_attacks.py t3_v2r2_S2_K10 v2:V2_r2.json S2 data/review/targets/t3_v2r2.csv 10 5 --floor auto
+step8_t3_csxgb_S2|tools/task10/run_attacks.py t3_csxgb_S2_K10 v2:V2_r0.json S2 data/review/targets/t3_csxgb.csv 10 5 --floor auto
+step8_t3_sage_S2|tools/task10/run_attacks.py t3_sage_S2_K10 sage:1 S2 data/review/targets/t3_sage.csv 10 5 --floor auto
+step8_t4_v2r2_S1|tools/task10/run_attacks.py t4_v2r2_S1_K10 v2:V2_r2.json S1 data/review/targets/t4_v2r2.csv 10 5 --floor auto
+step8_t4_csxgb_S1|tools/task10/run_attacks.py t4_csxgb_S1_K10 v2:V2_r0.json S1 data/review/targets/t4_csxgb.csv 10 5 --floor auto
+step8_t4_sage_S1|tools/task10/run_attacks.py t4_sage_S1_K10 sage:1 S1 data/review/targets/t4_sage.csv 10 5 --floor auto
+step8_t4_v2r2_S2|tools/task10/run_attacks.py t4_v2r2_S2_K10 v2:V2_r2.json S2 data/review/targets/t4_v2r2.csv 10 5 --floor auto
+step8_t4_csxgb_S2|tools/task10/run_attacks.py t4_csxgb_S2_K10 v2:V2_r0.json S2 data/review/targets/t4_csxgb.csv 10 5 --floor auto
+step8_t4_sage_S2|tools/task10/run_attacks.py t4_sage_S2_K10 sage:1 S2 data/review/targets/t4_sage.csv 10 5 --floor auto
+step9b_sage_faat_r2_S1|tools/task10/run_attacks.py sage_faat_r2_S1_K10 sagef:faat_r2 S1 data/review/targets/s_sage_faat_r2.csv 10 5 --floor auto
+step9b_sage_faat_r2_S3|tools/task10/run_attacks.py sage_faat_r2_S3_K10 sagef:faat_r2 S3 data/review/targets/s_sage_faat_r2.csv 10 5 --floor auto
+step9b_sage_faat_r2_S2|tools/task10/run_attacks.py sage_faat_r2_S2_K10 sagef:faat_r2 S2 data/review/targets/s_sage_faat_r2.csv 10 5 --floor auto
+step9b_sage_faat_r1_S1|tools/task10/run_attacks.py sage_faat_r1_S1_K10 sagef:faat_r1 S1 data/review/targets/s_sage_faat_r1.csv 10 5 --floor auto
+step9b_sage_faat_r1_S2|tools/task10/run_attacks.py sage_faat_r1_S2_K10 sagef:faat_r1 S2 data/review/targets/s_sage_faat_r1.csv 10 5 --floor auto
+step9b_g1_fit|tools/task10/run_greedy.py g1_fit sage:1 data/review/targets/fit_sage1.csv 5,10 5
+step9b_g1_aug|tools/task10/sage_aug_build.py 4 --runs augself1 data/review/attacks/g1_fit
+step9b_g1_train|tools/task10/sage_train.py self_r1 1 cpu 8 augself1 g1_fit
+step9b_g1_targets|tools/task10/make_targets.py fit sagef:self_r1 fit_self_r1.csv
+step9b_g2_fit|tools/task10/run_greedy.py g2_fit sagef:self_r1 data/review/targets/fit_self_r1.csv 5,10 5
+step9b_g2_aug|tools/task10/sage_aug_build.py 4 --runs augself2 data/review/attacks/g1_fit data/review/attacks/g2_fit
+step9b_g2_train|tools/task10/sage_train.py self_r2 1 cpu 8 augself2 g1_fit,g2_fit
+step9b_self_thr|tools/task10/thresholds.py sageself 'GraphSAGE own FAAT=sage_self_r2=sagef:self_r2'
+step9b_self_targets|tools/task10/make_targets.py within data/robust/targets/sample.csv sagef:self_r2 s_sage_self_r2.csv
+step9b_sage_self_r2_S1|tools/task10/run_attacks.py sage_self_r2_S1_K10 sagef:self_r2 S1 data/review/targets/s_sage_self_r2.csv 10 5 --floor auto
+step9b_sage_self_r2_S3|tools/task10/run_attacks.py sage_self_r2_S3_K10 sagef:self_r2 S3 data/review/targets/s_sage_self_r2.csv 10 5 --floor auto
+step9b_sage_self_r2_S2|tools/task10/run_attacks.py sage_self_r2_S2_K10 sagef:self_r2 S2 data/review/targets/s_sage_self_r2.csv 10 5 --floor auto

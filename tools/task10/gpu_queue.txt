@@ -1,0 +1,21 @@
+END
+step5_s4_gpu|tools/task10/run_s4.py s4 sgnn,rse_main,rse_clean data/robust/targets/sample.csv 4
+step6_D2_rse_main|tools/task10/run_attacks.py D2_rse_main_S2_K10 rse:RSE_r2 S2 data/robust/targets/s_RSE_main.csv 10 4 --floor auto --donor D2
+step8_t2_sgnn_S1|tools/task10/run_attacks.py t2_sgnn_S1_K10 sgnn S1 data/review/targets/t2_sgnn.csv 10 4 --floor auto
+step8_t2_rse_main_S1|tools/task10/run_attacks.py t2_rse_main_S1_K10 rse:RSE_r2 S1 data/review/targets/t2_rse_main.csv 10 4 --floor auto
+step8_t2_rse_clean_S1|tools/task10/run_attacks.py t2_rse_clean_S1_K10 rse:RSE_clean S1 data/review/targets/t2_rse_clean.csv 10 4 --floor auto
+step8_t2_sgnn_S2|tools/task10/run_attacks.py t2_sgnn_S2_K10 sgnn S2 data/review/targets/t2_sgnn.csv 10 4 --floor auto
+step8_t2_rse_main_S2|tools/task10/run_attacks.py t2_rse_main_S2_K10 rse:RSE_r2 S2 data/review/targets/t2_rse_main.csv 10 4 --floor auto
+step8_t2_rse_clean_S2|tools/task10/run_attacks.py t2_rse_clean_S2_K10 rse:RSE_clean S2 data/review/targets/t2_rse_clean.csv 10 4 --floor auto
+step8_t3_sgnn_S1|tools/task10/run_attacks.py t3_sgnn_S1_K10 sgnn S1 data/review/targets/t3_sgnn.csv 10 4 --floor auto
+step8_t3_rse_main_S1|tools/task10/run_attacks.py t3_rse_main_S1_K10 rse:RSE_r2 S1 data/review/targets/t3_rse_main.csv 10 4 --floor auto
+step8_t3_rse_clean_S1|tools/task10/run_attacks.py t3_rse_clean_S1_K10 rse:RSE_clean S1 data/review/targets/t3_rse_clean.csv 10 4 --floor auto
+step8_t3_sgnn_S2|tools/task10/run_attacks.py t3_sgnn_S2_K10 sgnn S2 data/review/targets/t3_sgnn.csv 10 4 --floor auto
+step8_t3_rse_main_S2|tools/task10/run_attacks.py t3_rse_main_S2_K10 rse:RSE_r2 S2 data/review/targets/t3_rse_main.csv 10 4 --floor auto
+step8_t3_rse_clean_S2|tools/task10/run_attacks.py t3_rse_clean_S2_K10 rse:RSE_clean S2 data/review/targets/t3_rse_clean.csv 10 4 --floor auto
+step8_t4_sgnn_S1|tools/task10/run_attacks.py t4_sgnn_S1_K10 sgnn S1 data/review/targets/t4_sgnn.csv 10 4 --floor auto
+step8_t4_rse_main_S1|tools/task10/run_attacks.py t4_rse_main_S1_K10 rse:RSE_r2 S1 data/review/targets/t4_rse_main.csv 10 4 --floor auto
+step8_t4_rse_clean_S1|tools/task10/run_attacks.py t4_rse_clean_S1_K10 rse:RSE_clean S1 data/review/targets/t4_rse_clean.csv 10 4 --floor auto
+step8_t4_sgnn_S2|tools/task10/run_attacks.py t4_sgnn_S2_K10 sgnn S2 data/review/targets/t4_sgnn.csv 10 4 --floor auto
+step8_t4_rse_main_S2|tools/task10/run_attacks.py t4_rse_main_S2_K10 rse:RSE_r2 S2 data/review/targets/t4_rse_main.csv 10 4 --floor auto
+step8_t4_rse_clean_S2|tools/task10/run_attacks.py t4_rse_clean_S2_K10 rse:RSE_clean S2 data/review/targets/t4_rse_clean.csv 10 4 --floor auto

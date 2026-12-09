@@ -1,0 +1,6 @@
+step9b_train_r2|tools/task10/sage_train.py faat_r2 1 cpu 8 aug r1_v2_fit,r1_rse_fit,r2_v2_fit,r2_rse_fit
+END
+step9b_thr|tools/task10/thresholds.py sage12 'GraphSAGE-FAAT r1=sage_faat_r1=sagef:faat_r1' 'GraphSAGE-FAAT=sage_faat_r2=sagef:faat_r2'
+step9b_targets|tools/task10/make_targets.py within data/robust/targets/sample.csv sagef:faat_r2 s_sage_faat_r2.csv
+step9b_targets1|tools/task10/make_targets.py within data/robust/targets/sample.csv sagef:faat_r1 s_sage_faat_r1.csv
+step9b_targets_fit|tools/task10/make_targets.py fit sage:1 fit_sage1.csv
