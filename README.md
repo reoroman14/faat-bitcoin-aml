@@ -2,7 +2,7 @@
 
 Code for the paper:
 
-> A. Aburomman and D. Al-Heyari, "Evasion-Robust Illicit Account Detection in Bitcoin: Feasible Laundering Attacks on Social Graph Neural Networks and Feasibility-Aware Adversarial Training" (under review).
+> "Feasibility-Aware Adversarial Training for Evasion-Robust Illicit Account Detection in Bitcoin" (under review).
 
 The repository contains:
 
@@ -22,9 +22,10 @@ The repository contains:
 | `src/rse` | RSE views (V1 frozen SGNN, V2 cost-sensitive XGBoost, V3 transaction XGBoost), meta-learner, fast SGNN scorer |
 | `src/robust` | FAAT augmentation, score-minimising search, beam and random-restart strategies |
 | `src/final` | GraphSAGE baseline and shared evaluation code |
-| `tools/task02` to `tools/task09` | the scripts run for each experiment stage (see below) |
+| `src/review` | decision-only attacker (S4), address-only models, feature-space training, GraphSAGE-FAAT, memory guard (task 10 on) |
+| `tools/task02` to `tools/task15` | the scripts run for each experiment stage (see below) |
 | `sgnn_patches` | our changes to the SGNN code, as patches (see below) |
-| `results` | summary CSV files of every stage and the data behind the figures |
+| `results` | summary CSV files of every stage and the data behind the figures; `results/task14` and `results/task15` hold the result tables of tasks 14 and 15 |
 | `figures` | `make_figures.py` rebuilds the four data figures of the paper from `results/` |
 
 ## Experiment stages
@@ -40,6 +41,19 @@ The repository contains:
 | task09 | GraphSAGE, extra seeds, row and cluster bootstrap | RQ3, robustness checks |
 
 The `_*.sh` files in each task folder are the exact launch commands used.
+
+## Tasks 10 to 15
+
+| Stage | What it does | Paper |
+|---|---|---|
+| task10 | hyperparameter and seed records, decision-only attacker (S4), donor rules D0 to D2, new target samples, address-only models, GraphSAGE-FAAT, replay check | Appendix A (hyperparameters and seeds); Table 14 |
+| task11 | stable and drift periods, compute cost, the worked attack example, attack costs, threshold sensitivity | Figures 4 and 5, Table 15 |
+| task12 | attack cost against address value, a cleaner worked example, inference time | Figures 4 and 5, Table 15 |
+| task13 | S1 and S2 on every flagged illicit test address (no sampling), wide beam and longer decision-only searches | Section 6.3.2, Table 10 |
+| task14 | adaptive attacks on V2-FAAT: wider beam, defence-aware search, surrogate-guided search; replay check | Section 6.3.3, Table 11 |
+| task15 | V2-FAAT-x: two further FAAT rounds on the wider grid of operation values, then second-generation attacks on it | Section 6.3.4, Table 12, Figure 10 |
+
+Launch commands: task10 runs its jobs from the queue files (`*_queue*.txt`) through `_queue.sh` and `scheduler.py`; tasks 13 to 15 use the `.sh` files in their folders (for example `run_all.sh`, `pilot.sh`, `rounds.sh`); the task11 and task12 scripts are run directly with Python. The numbers behind Tables 10, 11, 12 and 14 are in `results/task_10_summary.csv`, `results/task_15_summary.csv`, `results/task14/` and `results/task15/`.
 
 ## Data
 
@@ -80,7 +94,3 @@ python figures/make_figures.py
 ## Licence
 
 MIT, see `LICENSE`. This covers the code in this repository only, not SGNN or Elliptic++.
-
-## Contact
-
-Abdulla Aburomman, Applied Science Private University, Amman, Jordan: a_aburomman@asu.edu.jo
