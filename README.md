@@ -26,18 +26,18 @@ The repository contains:
 | `tools/task02` to `tools/task15` | the scripts run for each experiment stage (see below) |
 | `sgnn_patches` | our changes to the SGNN code, as patches (see below) |
 | `results` | summary CSV files of every stage and the data behind the figures; `results/task14` and `results/task15` hold the result tables of tasks 14 and 15 |
-| `figures` | `make_figures.py` rebuilds the four data figures of the paper from `results/` |
+| `figures` | `make_figures.py` rebuilds Figures 2, 3, 6 and 7 of the paper (Figure 3 from values written in the script, the other three from `results/`) |
 
 ## Experiment stages
 
 | Stage | What it does | Paper |
 |---|---|---|
-| task02 to task03 | reproduce SGNN on the released split (P1); tree baselines | Table on protocols |
+| task02 to task03 | reproduce SGNN on the released split (P1); tree baselines | Table 6 |
 | task04 | temporal protocol P2 (train steps 1 to 30, validation 31 to 34, test 35 to 49) with causal features; per-step F1 | RQ1, Fig. 2 |
 | task05 | feasible attacks on the tree models, unconstrained upper bound, replay check | RQ2 |
 | task06 | label-blind donors, transfer to SGNN, direct SGNN attack | RQ2, Fig. 3 |
 | task07 | RSE, FAAT rounds, clean, transfer and direct evaluation, ablation | RQ3 |
-| task08 | score-minimising attacks S1 to S3, equal-FPR comparison, augmentation weights, operation usage | RQ3, Figs. 4 and 5 |
+| task08 | score-minimising attacks S1 to S3, equal-FPR comparison, augmentation weights, operation usage | RQ3, Figs. 6 and 7 |
 | task09 | GraphSAGE, extra seeds, row and cluster bootstrap | RQ3, robustness checks |
 
 The `_*.sh` files in each task folder are the exact launch commands used.
@@ -53,7 +53,7 @@ The `_*.sh` files in each task folder are the exact launch commands used.
 | task14 | adaptive attacks on V2-FAAT: wider beam, defence-aware search, surrogate-guided search; replay check | Section 6.3.3, Table 11 |
 | task15 | V2-FAAT-x: two further FAAT rounds on the wider grid of operation values, then second-generation attacks on it | Section 6.3.4, Table 12, Figure 10 |
 
-Launch commands: task10 runs its jobs from the queue files (`*_queue*.txt`) through `_queue.sh` and `scheduler.py`; tasks 13 to 15 use the `.sh` files in their folders (for example `run_all.sh`, `pilot.sh`, `rounds.sh`); the task11 and task12 scripts are run directly with Python. The numbers behind Tables 10, 11, 12 and 14 are in `results/task_10_summary.csv`, `results/task_15_summary.csv`, `results/task14/` and `results/task15/`.
+Launch commands: task10 runs its jobs from the queue files (`*_queue*.txt`) through `_queue.sh` and `scheduler.py`; tasks 13 to 15 use the `.sh` files in their folders (for example `run_all.sh`, `pilot.sh`, `rounds.sh`); the task11 and task12 scripts are run directly with Python. The numbers behind Tables 10, 11, 12 and 14 are in `results/task_10_summary.csv`, `results/task_15_summary.csv`, `results/task13/`, `results/task14/` and `results/task15/`.
 
 ## Data
 
