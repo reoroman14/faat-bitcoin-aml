@@ -94,3 +94,7 @@ python figures/make_figures.py
 ## Licence
 
 MIT, see `LICENSE`. This covers the code in this repository only, not SGNN or Elliptic++.
+
+## Citation
+
+Abdulla Amin Aburomman, Deema Al-Heyari, Mamun Bin Ibne Reaz. "Feasibility-Aware Adversarial Training for Evasion-Robust Illicit Account Detection in Bitcoin". Manuscript under review.
