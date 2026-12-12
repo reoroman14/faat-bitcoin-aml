@@ -1,0 +1,22 @@
+\begin{table}[!htbp]
+\centering
+\caption{Training data of the FAAT variants. Rows added in each of the two rounds: attacked illicit rows (the attacked address and every new attacker address, from the greedy search at $K=5$ and $K=10$ on the flagged illicit fit rows) and, for \mbox{V2-FAAT-bal}, licit rows (licit fit addresses changed by a random feasible sequence of one to three operations, the changed address and every new address), fixed at 1:1 per round. Training rows include the clean fit rows (P2: 45,571; P3: fit steps 1--20). Thresholds at validation FPR 0.5\%, 1\% and 2\%, set on clean licit validation rows.}
+\label{tab:faatbal_train}
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{l l c r r r r r c c c}
+\toprule
+ & & & \multicolumn{2}{c}{Round 1} & \multicolumn{2}{c}{Round 2} & & \multicolumn{3}{c}{Threshold} \\
+\cmidrule(lr){4-5}\cmidrule(lr){6-7}\cmidrule(lr){9-11}
+Split & Model & Seed & Illicit & Licit & Illicit & Licit & Training rows & 0.5\% & 1\% & 2\% \\
+\midrule
+P2 & \mbox{V2-FAAT-solo} & 1 & 58,647 & 0 & 18,329 & 0 & 122,547 & 0.695 & 0.494 & 0.303 \\
+P2 & \mbox{V2-FAAT-solo} & 2 & 58,647 & 0 & 20,990 & 0 & 125,208 & 0.736 & 0.527 & 0.304 \\
+P2 & \mbox{V2-FAAT-solo} & 3 & 58,647 & 0 & 17,676 & 0 & 121,894 & 0.616 & 0.454 & 0.251 \\
+P2 & \textbf{\mbox{V2-FAAT-bal}} & 1 & 58,647 & 58,647 & 57,192 & 57,192 & 277,249 & 0.675 & 0.535 & 0.368 \\
+P2 & \textbf{\mbox{V2-FAAT-bal}} & 2 & 58,647 & 58,647 & 50,326 & 50,326 & 263,517 & 0.748 & 0.639 & 0.486 \\
+P2 & \textbf{\mbox{V2-FAAT-bal}} & 3 & 58,647 & 58,647 & 51,357 & 51,357 & 265,579 & 0.712 & 0.599 & 0.432 \\
+P3 & \textbf{\mbox{V2-FAAT-bal}} & 1 & 32,296 & 32,296 & 19,648 & 19,648 & 122,530 & 0.793 & 0.668 & 0.537 \\
+\bottomrule
+\end{tabular}
+\end{table}

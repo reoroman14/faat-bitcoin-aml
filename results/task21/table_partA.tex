@@ -1,0 +1,26 @@
+\begin{table}[!htbp]
+\centering
+\caption{Training data of FAAT with a licit ratio $r$. Each build repeats the two rounds of \mbox{V2-FAAT-bal} with $\lfloor r \times$ attacked illicit rows of the round$\rfloor$ licit rows per round (licit fit addresses changed by a random feasible sequence of one to three operations; the changed address and every new address). Ratio 0 is \mbox{V2-FAAT-solo} and ratio 1 is \mbox{V2-FAAT-bal}. Training rows include the 45,571 clean fit rows. Thresholds at validation FPR 0.5\%, 1\% and 2\%, set on clean licit validation rows. Time: both fits and the round-2 attack search (six processes), in minutes.}
+\label{tab:faatratio_train}
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{c c r r r r r c c c r}
+\toprule
+ & & \multicolumn{2}{c}{Round 1} & \multicolumn{2}{c}{Round 2} & & \multicolumn{3}{c}{Threshold} & \\
+\cmidrule(lr){3-4}\cmidrule(lr){5-6}\cmidrule(lr){8-10}
+Ratio & Seed & Illicit & Licit & Illicit & Licit & Training rows & 0.5\% & 1\% & 2\% & Time \\
+\midrule
+0.10 & 1 & 58,647 & 5,864 & 47,518 & 4,751 & 162,351 & 0.782 & 0.664 & 0.493 & 5.8 \\
+0.10 & 2 & 58,647 & 5,864 & 54,382 & 5,438 & 169,902 & 0.727 & 0.589 & 0.413 & 9.2 \\
+0.10 & 3 & 58,647 & 5,864 & 49,920 & 4,992 & 164,994 & 0.694 & 0.561 & 0.391 & 7.2 \\
+\addlinespace
+0.25 & 1 & 58,647 & 14,661 & 52,591 & 13,147 & 184,617 & 0.710 & 0.555 & 0.402 & 6.3 \\
+0.25 & 2 & 58,647 & 14,661 & 50,548 & 12,637 & 182,064 & 0.729 & 0.605 & 0.423 & 6.2 \\
+0.25 & 3 & 58,647 & 14,661 & 58,554 & 14,638 & 192,071 & 0.704 & 0.582 & 0.427 & 7.0 \\
+\addlinespace
+0.50 & 1 & 58,647 & 29,323 & 52,209 & 26,104 & 211,854 & 0.634 & 0.478 & 0.347 & 6.7 \\
+0.50 & 2 & 58,647 & 29,323 & 51,278 & 25,639 & 210,458 & 0.729 & 0.610 & 0.453 & 6.4 \\
+0.50 & 3 & 58,647 & 29,323 & 54,830 & 27,415 & 215,786 & 0.663 & 0.522 & 0.375 & 6.5 \\
+\bottomrule
+\end{tabular}
+\end{table}

@@ -1,0 +1,39 @@
+\begin{table}[!htbp]
+\centering
+\caption{Validation false-alarm rate (\%) used to choose the licit ratio: share of changed licit validation addresses (time steps 31--34) that the model flags. 1,999 licit validation addresses not flagged at 2\% by any of the compared models, each changed by three random feasible sequences of one to three operations (operation values used in training, D1 donors, same checker and fee reserve); 95\% bootstrap intervals over addresses (10,000 resamples). Mean: mean over the three seeds. Selected (bold): ratio 0.25, the smallest ratio whose mean validation false-alarm rate at 1\% is not higher than that of CS-XGBoost (34.97\%). No test row is used.}
+\label{tab:faatratio_val}
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{l c c c c}
+\toprule
+Model & Seed 1 [95\% CI] & Seed 2 [95\% CI] & Seed 3 [95\% CI] & Mean [95\% CI] \\
+\midrule
+\multicolumn{5}{l}{\textit{(a) Validation FPR 0.5\%}} \\
+CS-XGBoost & 27.65 [26.21, 29.08] & & & \\
+\mbox{V2-FAAT} & 72.04 [70.65, 73.44] & & & \\
+\mbox{V2-FAAT-solo} (ratio 0) & 73.09 [71.72, 74.45] & 71.72 [70.35, 73.07] & 71.24 [69.85, 72.60] & 72.01 [70.69, 73.34] \\
+FAAT, licit ratio 0.10 & 26.41 [25.05, 27.80] & 19.28 [18.06, 20.44] & 28.31 [26.93, 29.71] & 24.67 [23.52, 25.81] \\
+\textbf{FAAT, licit ratio 0.25} & 11.42 [10.47, 12.37] & 11.56 [10.61, 12.51] & 12.32 [11.29, 13.34] & 11.77 [10.89, 12.63] \\
+FAAT, licit ratio 0.50 & 10.56 [9.64, 11.49] & 8.95 [8.14, 9.79] & 12.02 [11.04, 12.99] & 10.51 [9.70, 11.32] \\
+\mbox{V2-FAAT-bal} (ratio 1) & 7.15 [6.40, 7.90] & 4.49 [3.87, 5.12] & 3.39 [2.83, 3.95] & 5.01 [4.44, 5.59] \\
+\addlinespace
+\multicolumn{5}{l}{\textit{(b) Validation FPR 1\%}} \\
+CS-XGBoost & 34.97 [33.45, 36.50] & & & \\
+\mbox{V2-FAAT} & 76.09 [74.79, 77.41] & & & \\
+\mbox{V2-FAAT-solo} (ratio 0) & 78.46 [77.19, 79.72] & 77.01 [75.70, 78.29] & 75.32 [74.00, 76.64] & 76.93 [75.68, 78.18] \\
+FAAT, licit ratio 0.10 & 35.22 [33.72, 36.70] & 31.48 [30.07, 32.93] & 40.90 [39.39, 42.40] & 35.87 [34.56, 37.18] \\
+\textbf{FAAT, licit ratio 0.25} & 22.28 [21.03, 23.53] & 19.71 [18.49, 20.89] & 20.79 [19.53, 22.06] & 20.93 [19.80, 22.04] \\
+FAAT, licit ratio 0.50 & 21.64 [20.36, 22.91] & 16.16 [15.04, 17.23] & 22.24 [20.96, 23.48] & 20.02 [18.92, 21.11] \\
+\mbox{V2-FAAT-bal} (ratio 1) & 14.29 [13.24, 15.32] & 8.75 [7.89, 9.60] & 7.35 [6.55, 8.15] & 10.13 [9.34, 10.91] \\
+\addlinespace
+\multicolumn{5}{l}{\textit{(c) Validation FPR 2\%}} \\
+CS-XGBoost & 41.64 [40.10, 43.22] & & & \\
+\mbox{V2-FAAT} & 80.86 [79.66, 82.06] & & & \\
+\mbox{V2-FAAT-solo} (ratio 0) & 82.79 [81.66, 83.96] & 81.17 [79.99, 82.36] & 81.12 [79.94, 82.31] & 81.70 [80.58, 82.82] \\
+FAAT, licit ratio 0.10 & 46.21 [44.62, 47.74] & 45.42 [43.87, 46.92] & 53.63 [52.09, 55.11] & 48.42 [46.99, 49.82] \\
+\textbf{FAAT, licit ratio 0.25} & 35.40 [33.97, 36.85] & 33.47 [32.00, 34.90] & 34.55 [33.12, 36.00] & 34.47 [33.16, 35.78] \\
+FAAT, licit ratio 0.50 & 32.40 [31.00, 33.82] & 29.21 [27.81, 30.57] & 33.70 [32.27, 35.10] & 31.77 [30.48, 33.04] \\
+\mbox{V2-FAAT-bal} (ratio 1) & 28.26 [26.86, 29.65] & 17.81 [16.64, 18.98] & 18.09 [16.89, 19.29] & 21.39 [20.27, 22.49] \\
+\bottomrule
+\end{tabular}
+\end{table}

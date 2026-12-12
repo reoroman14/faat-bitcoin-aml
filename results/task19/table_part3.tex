@@ -1,0 +1,32 @@
+\begin{table}[!htbp]
+\centering
+\caption{False alarms on licit addresses (\%). After change: 2,000 licit P2 test addresses that no model flags at its 2\% validation-FPR threshold, each changed by three random feasible sequences of one to three operations (task-5 values, D1 donors, same checker and fee reserve); the share of changed addresses that the model flags, with 95\% bootstrap intervals over addresses; A1--A6: sequences that contain the operation. Unchanged: false-positive rate on all licit P2 test addresses and on three groups with the patterns that the operations create.}
+\label{tab:falsealarm}
+\scriptsize
+\setlength{\tabcolsep}{2.5pt}
+\begin{tabular}{l c c c c c c c c c c c}
+\toprule
+ & & \multicolumn{6}{c}{After change, by operation} & \multicolumn{4}{c}{Unchanged licit addresses} \\
+\cmidrule(lr){3-8}\cmidrule(lr){9-12}
+Model & After change [95\% CI] & A1 & A2 & A3 & A4 & A5 & A6 & All & Two tx & 3+ outputs & New address \\
+\midrule
+\multicolumn{12}{l}{\textit{(a) Validation FPR 0.5\%}} \\
+RF & 37.90 [36.45, 39.33] & 65.82 & 17.68 & 12.44 & 33.04 & 33.85 & 50.20 & 1.83 & 6.08 & 0.00 & 3.27 \\
+XGBoost & 30.18 [28.82, 31.57] & 52.18 & 14.60 & 9.92 & 25.77 & 24.37 & 41.00 & 0.98 & 3.69 & 0.00 & 1.56 \\
+\mbox{CS-XGBoost} & 29.03 [27.68, 30.38] & 50.38 & 12.23 & 9.70 & 24.87 & 23.05 & 40.10 & 0.94 & 3.35 & 0.00 & 1.36 \\
+\textbf{\mbox{V2-FAAT}} & 71.45 [70.05, 72.83] & 78.68 & 61.92 & 29.24 & 94.22 & 69.99 & 71.20 & 0.78 & 3.45 & 0.00 & 1.44 \\
+\addlinespace
+\multicolumn{12}{l}{\textit{(b) Validation FPR 1\%}} \\
+RF & 42.60 [41.13, 44.03] & 72.53 & 22.52 & 14.88 & 38.37 & 37.94 & 55.70 & 3.01 & 8.97 & 0.01 & 5.01 \\
+XGBoost & 38.87 [37.40, 40.33] & 64.70 & 22.87 & 13.62 & 35.32 & 33.61 & 52.50 & 2.57 & 8.94 & 0.01 & 3.83 \\
+\mbox{CS-XGBoost} & 36.82 [35.33, 38.25] & 62.26 & 19.70 & 12.81 & 33.34 & 30.49 & 50.20 & 2.53 & 8.29 & 0.19 & 3.39 \\
+\textbf{\mbox{V2-FAAT}} & 74.85 [73.48, 76.18] & 82.88 & 65.17 & 31.16 & 96.38 & 72.27 & 75.80 & 1.55 & 6.18 & 0.01 & 2.95 \\
+\addlinespace
+\multicolumn{12}{l}{\textit{(c) Validation FPR 2\%}} \\
+RF & 48.98 [47.50, 50.42] & 79.59 & 31.75 & 18.21 & 46.51 & 43.34 & 63.40 & 5.57 & 13.21 & 0.02 & 8.69 \\
+XGBoost & 46.25 [44.72, 47.73] & 73.07 & 30.87 & 16.80 & 44.09 & 40.94 & 60.50 & 4.90 & 14.77 & 0.06 & 7.15 \\
+\mbox{CS-XGBoost} & 43.13 [41.65, 44.58] & 70.51 & 26.12 & 15.91 & 40.05 & 36.25 & 57.50 & 5.46 & 16.22 & 0.78 & 6.87 \\
+\textbf{\mbox{V2-FAAT}} & 79.13 [77.87, 80.35] & 88.88 & 69.31 & 34.27 & 98.23 & 76.95 & 81.80 & 2.93 & 11.95 & 0.02 & 5.42 \\
+\bottomrule
+\end{tabular}
+\end{table}

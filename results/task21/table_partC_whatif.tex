@@ -1,0 +1,17 @@
+\begin{table}[!htbp]
+\centering
+\caption{What-if: expected false-positive rate at validation FPR 1\% if a share $p$ of licit addresses changed their pattern as in the test changes with training values, $(1-p)\,\mathrm{FPR}_\mathrm{test} + p\,\mathrm{FAR}_\mathrm{changed}$ (seed 1). The share $p$ is not measured; the table is a what-if, not an estimate.}
+\label{tab:faatratio_whatif}
+\footnotesize
+\begin{tabular}{l c c c c c }
+\toprule
+Model & $p=0\%$ & $p=1\%$ & $p=5\%$ & $p=10\%$ & $p=25\%$ \\
+\midrule
+CS-XGBoost & 2.53\% & 2.87\% & 4.24\% & 5.96\% & 11.10\% \\
+\mbox{V2-FAAT} & 1.55\% & 2.28\% & 5.21\% & 8.88\% & 19.87\% \\
+\mbox{V2-FAAT-solo} (ratio 0) & 1.29\% & 2.05\% & 5.08\% & 8.87\% & 20.24\% \\
+\textbf{FAAT, licit ratio 0.25} & 1.34\% & 1.58\% & 2.54\% & 3.74\% & 7.33\% \\
+\mbox{V2-FAAT-bal} (ratio 1) & 1.74\% & 1.89\% & 2.46\% & 3.19\% & 5.35\% \\
+\bottomrule
+\end{tabular}
+\end{table}

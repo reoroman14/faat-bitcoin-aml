@@ -1,0 +1,35 @@
+\begin{table}[!htbp]
+\centering
+\caption{Held-out donor rules on the P2 test set: recall after the strongest of S1 and S2 at $K=10$ ($B=0.01$~BTC) on every flagged illicit test address (5,023 illicit addresses), with 95\% cluster intervals; the models and thresholds are those of the main results, without retraining. D1: the transaction of the same step and shape with the closest input value (used in training); D3: one of the ten closest, drawn at random; D4: the D1 rule applied to the latest earlier time step that has a transaction of the same shape (D1 when no earlier step has one); D5: among the ten closest, the one that gives the attacked address the lowest score, chosen with the model's scores, an upper bound for donors of the same step only (D4 draws from other steps). Clean: recall before the attack.}
+\label{tab:donors}
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{l c c c c c}
+\toprule
+ & & \multicolumn{4}{c}{Recall after attack [95\% CI]} \\
+\cmidrule(lr){3-6}
+Model & Clean & D1 & D3 & D4 & D5 \\
+\midrule
+\multicolumn{6}{l}{\textit{(a) Validation FPR 0.5\%}} \\
+RF & 0.611 & 0.029 [0.003, 0.060] & 0.021 [0.000, 0.047] & 0.021 [0.001, 0.046] & 0.000 [0.000, 0.000] \\
+XGBoost & 0.612 & 0.009 [0.000, 0.029] & 0.011 [0.000, 0.035] & 0.005 [0.000, 0.015] & 0.000 [0.000, 0.000] \\
+\mbox{CS-XGBoost} & 0.616 & 0.004 [0.000, 0.012] & 0.020 [0.000, 0.064] & 0.006 [0.000, 0.018] & 0.000 [0.000, 0.000] \\
+\textbf{\mbox{V2-FAAT}} & 0.599 & 0.498 [0.301, 0.673] & 0.452 [0.245, 0.633] & 0.361 [0.148, 0.578] & 0.413 [0.198, 0.601] \\
+\quad Difference, \mbox{V2-FAAT} $-$ \mbox{CS-XGBoost} & & +0.495 [+0.299, +0.669] & +0.431 [+0.235, +0.611] & +0.356 [+0.145, +0.572] & +0.413 [+0.198, +0.601] \\
+\addlinespace
+\multicolumn{6}{l}{\textit{(b) Validation FPR 1\%}} \\
+RF & 0.634 & 0.097 [0.015, 0.202] & 0.057 [0.003, 0.121] & 0.056 [0.005, 0.114] & 0.000 [0.000, 0.000] \\
+XGBoost & 0.646 & 0.026 [0.004, 0.052] & 0.044 [0.001, 0.134] & 0.013 [0.001, 0.040] & 0.012 [0.000, 0.040] \\
+\mbox{CS-XGBoost} & 0.642 & 0.027 [0.001, 0.065] & 0.039 [0.001, 0.110] & 0.010 [0.001, 0.031] & 0.000 [0.000, 0.000] \\
+\textbf{\mbox{V2-FAAT}} & 0.622 & 0.536 [0.342, 0.709] & 0.485 [0.286, 0.662] & 0.412 [0.201, 0.624] & 0.448 [0.237, 0.633] \\
+\quad Difference, \mbox{V2-FAAT} $-$ \mbox{CS-XGBoost} & & +0.509 [+0.335, +0.669] & +0.446 [+0.264, +0.620] & +0.402 [+0.194, +0.612] & +0.448 [+0.237, +0.633] \\
+\addlinespace
+\multicolumn{6}{l}{\textit{(c) Validation FPR 2\%}} \\
+RF & 0.656 & 0.156 [0.052, 0.277] & 0.118 [0.034, 0.216] & 0.139 [0.022, 0.251] & 0.047 [0.000, 0.150] \\
+XGBoost & 0.670 & 0.051 [0.014, 0.095] & 0.081 [0.011, 0.212] & 0.033 [0.005, 0.074] & 0.021 [0.000, 0.068] \\
+\mbox{CS-XGBoost} & 0.667 & 0.048 [0.011, 0.096] & 0.062 [0.011, 0.145] & 0.018 [0.004, 0.046] & 0.000 [0.000, 0.000] \\
+\textbf{\mbox{V2-FAAT}} & 0.646 & 0.583 [0.396, 0.750] & 0.540 [0.351, 0.710] & 0.503 [0.293, 0.701] & 0.499 [0.304, 0.675] \\
+\quad Difference, \mbox{V2-FAAT} $-$ \mbox{CS-XGBoost} & & +0.535 [+0.370, +0.687] & +0.478 [+0.313, +0.639] & +0.485 [+0.280, +0.679] & +0.499 [+0.304, +0.675] \\
+\bottomrule
+\end{tabular}
+\end{table}

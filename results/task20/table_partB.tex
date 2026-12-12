@@ -1,0 +1,44 @@
+\begin{table}[!htbp]
+\centering
+\caption{Clean performance and false alarms on changed licit P2 test addresses. Clean F1 with 95\% bootstrap intervals (rows resampled within time steps). False-alarm rate (\%): share of changed licit addresses that the model flags, with 95\% bootstrap intervals over addresses; 2,000 licit test addresses not flagged by any task-19 model at 2\%, each changed by three random feasible sequences of one to three operations. Task-19 changes: the task-5 values (as in training); held-out changes: only values of the extended grid that are not in the task-5 grid. Flagged before: sampled addresses the model flags before any change; Not flagged before: false-alarm rate on the draws of the other addresses. Unchanged: test FPR on all unchanged licit test addresses. Differences in percentage points, paired over the same address resamples.}
+\label{tab:faatbal_far}
+\scriptsize
+\setlength{\tabcolsep}{2.5pt}
+\begin{tabular}{l c c c c c c c}
+\toprule
+ & & & \multicolumn{3}{c}{Task-19 changes} & Held-out changes & \\
+\cmidrule(lr){4-6}\cmidrule(lr){7-7}
+Model & Clean F1 [95\% CI] & Test FPR & Flagged before & False-alarm rate [95\% CI] & Not flagged before & False-alarm rate [95\% CI] & Unchanged \\
+\midrule
+\multicolumn{8}{l}{\textit{(a) Validation FPR 0.5\%}} \\
+\mbox{CS-XGBoost} & 0.689 [0.677, 0.699] & 0.94\% & 0 & 29.03 [27.68, 30.38] & 29.03 & 31.08 [29.68, 32.52] & 0.94 \\
+\mbox{V2-FAAT} & 0.688 [0.676, 0.698] & 0.78\% & 0 & 71.45 [70.05, 72.83] & 71.45 & 67.08 [65.65, 68.52] & 0.78 \\
+\mbox{V2-FAAT-solo} (seed 1) & 0.680 [0.669, 0.691] & 0.55\% & 0 & 71.83 [70.45, 73.22] & 71.83 & 67.52 [66.07, 68.93] & 0.55 \\
+\textbf{\mbox{V2-FAAT-bal}} (seed 1) & 0.610 [0.597, 0.622] & 0.97\% & 2 & 8.75 [7.97, 9.55] & 8.68 & 7.48 [6.78, 8.20] & 0.97 \\
+\quad \mbox{V2-FAAT-solo}, seeds 1--3, mean (sd) & 0.686 (0.005) & 0.68\% & 0 & 72.02 (0.17) & 72.02 & 67.71 (0.35) & \\
+\quad \textbf{\mbox{V2-FAAT-bal}}, seeds 1--3, mean (sd) & 0.628 (0.016) & 0.91\% & 1 & 7.04 (1.52) & 6.98 & 6.21 (1.19) & \\
+\quad Difference, \mbox{V2-FAAT-bal} $-$ \mbox{V2-FAAT} & & & & -62.70 [-64.18, -61.15] & -62.80 & -59.60 [-61.10, -58.08] & \\
+\quad Difference, \mbox{V2-FAAT-bal} $-$ \mbox{CS-XGBoost} & & & & -20.28 [-21.65, -18.88] & -20.34 & -23.60 [-24.97, -22.25] & \\
+\addlinespace
+\multicolumn{8}{l}{\textit{(b) Validation FPR 1\%}} \\
+\mbox{CS-XGBoost} & 0.609 [0.598, 0.619] & 2.53\% & 0 & 36.82 [35.33, 38.25] & 36.82 & 38.68 [37.18, 40.17] & 2.53 \\
+\mbox{V2-FAAT} & 0.652 [0.641, 0.662] & 1.55\% & 0 & 74.85 [73.48, 76.18] & 74.85 & 70.87 [69.50, 72.25] & 1.55 \\
+\mbox{V2-FAAT-solo} (seed 1) & 0.664 [0.653, 0.675] & 1.29\% & 2 & 77.10 [75.80, 78.38] & 77.08 & 72.85 [71.52, 74.20] & 1.29 \\
+\textbf{\mbox{V2-FAAT-bal}} (seed 1) & 0.604 [0.591, 0.616] & 1.74\% & 6 & 16.17 [15.08, 17.25] & 16.00 & 14.73 [13.75, 15.75] & 1.74 \\
+\quad \mbox{V2-FAAT-solo}, seeds 1--3, mean (sd) & 0.658 (0.005) & 1.43\% & 1 & 76.63 (0.46) & 76.62 & 72.74 (0.36) & \\
+\quad \textbf{\mbox{V2-FAAT-bal}}, seeds 1--3, mean (sd) & 0.617 (0.012) & 1.63\% & 5 & 13.50 (2.47) & 13.32 & 11.73 (2.90) & \\
+\quad Difference, \mbox{V2-FAAT-bal} $-$ \mbox{V2-FAAT} & & & & -58.68 [-60.30, -57.02] & -58.86 & -56.13 [-57.68, -54.58] & \\
+\quad Difference, \mbox{V2-FAAT-bal} $-$ \mbox{CS-XGBoost} & & & & -20.65 [-22.15, -19.12] & -20.75 & -23.95 [-25.43, -22.52] & \\
+\addlinespace
+\multicolumn{8}{l}{\textit{(c) Validation FPR 2\%}} \\
+\mbox{CS-XGBoost} & 0.498 [0.488, 0.508] & 5.46\% & 0 & 43.13 [41.65, 44.58] & 43.13 & 46.17 [44.63, 47.68] & 5.46 \\
+\mbox{V2-FAAT} & 0.591 [0.580, 0.601] & 2.93\% & 0 & 79.13 [77.87, 80.35] & 79.13 & 75.83 [74.55, 77.13] & 2.93 \\
+\mbox{V2-FAAT-solo} (seed 1) & 0.604 [0.594, 0.615] & 2.64\% & 6 & 80.57 [79.35, 81.73] & 80.54 & 76.85 [75.57, 78.13] & 2.64 \\
+\textbf{\mbox{V2-FAAT-bal}} (seed 1) & 0.554 [0.542, 0.565] & 3.33\% & 14 & 29.80 [28.45, 31.17] & 29.49 & 28.32 [27.05, 29.63] & 3.33 \\
+\quad \mbox{V2-FAAT-solo}, seeds 1--3, mean (sd) & 0.592 (0.011) & 2.98\% & 7 & 80.47 (0.18) & 80.43 & 77.11 (0.22) & \\
+\quad \textbf{\mbox{V2-FAAT-bal}}, seeds 1--3, mean (sd) & 0.558 (0.017) & 3.24\% & 13 & 25.77 (4.45) & 25.44 & 23.54 (4.94) & \\
+\quad Difference, \mbox{V2-FAAT-bal} $-$ \mbox{V2-FAAT} & & & & -49.33 [-50.95, -47.63] & -49.70 & -47.52 [-49.08, -45.93] & \\
+\quad Difference, \mbox{V2-FAAT-bal} $-$ \mbox{CS-XGBoost} & & & & -13.33 [-14.85, -11.82] & -13.51 & -17.85 [-19.30, -16.38] & \\
+\bottomrule
+\end{tabular}
+\end{table}

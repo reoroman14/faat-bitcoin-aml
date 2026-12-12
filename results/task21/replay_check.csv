@@ -1,0 +1,91 @@
+part,run,attack_id,rule,pool,model,step,address,operations,checker_violations,edges_equal,donors_equal,n_rows,rows_equal,max_abs_row_diff,score_saved,score_replay,score_abs_diff,decisions_equal,result,draw_id
+attack,p2_r025_r2_s1_D1_S1,538.0,D1,2569.0,"FAAT, licit ratio 0.25",36,16k9eEZEXDt2a8E59eTWdixHGvMXmvX3Qv,3,0,True,True,6,True,0.0,0.6906203031539917,0.6906203031539917,0.0,True,PASS,
+attack,p2_r025_r2_s1_D1_S1,2021.0,D1,2569.0,"FAAT, licit ratio 0.25",42,15HYbyHzD1ragqmhCKcFASZ1Gp65r1Te9u,2,0,True,True,4,True,0.0,0.3385028541088104,0.3385028541088104,0.0,True,PASS,
+attack,p2_r025_r2_s1_D1_S1,2162.0,D1,2569.0,"FAAT, licit ratio 0.25",42,1Gvd4ZKA86QsjZKN5Mg4vSV6VGUBTusm3H,2,0,True,True,5,True,0.0,0.6364205479621887,0.6364205479621887,0.0,True,PASS,
+attack,p2_r025_r2_s1_D1_S1,2204.0,D1,2569.0,"FAAT, licit ratio 0.25",42,1LsCm8y32JW2pPPsW9iGMGa8iBwDkGVe3D,4,0,True,True,6,True,0.0,0.5284740924835205,0.5284740924835205,0.0,True,PASS,
+attack,p2_r025_r2_s1_D1_S2,21.0,D1,2569.0,"FAAT, licit ratio 0.25",35,139UgCMZyJW5cZ42vBCZArFVtGQCQiPzF2,2,0,True,True,5,True,0.0,0.2754918932914734,0.2754918932914734,0.0,True,PASS,
+attack,p2_r025_r2_s1_D1_S2,241.0,D1,2569.0,"FAAT, licit ratio 0.25",35,1F7WziMLLT5mTNZn1GsnZbKRX3sW4mngud,2,0,True,True,5,True,0.0,0.2754918932914734,0.2754918932914734,0.0,True,PASS,
+attack,p2_r025_r2_s1_D1_S2,295.0,D1,2569.0,"FAAT, licit ratio 0.25",35,1J5Mbcrt58pTk9JqXALShiJGkrJu7dDs1q,9,0,True,True,18,True,0.0,0.3944475948810577,0.39444759488105774,5.551115123125783e-17,True,PASS,
+attack,p2_r025_r2_s1_D1_S2,462.0,D1,2569.0,"FAAT, licit ratio 0.25",36,13MnfKdb4Rt9nufnnJxCipyZ28tbG2QPDM,5,0,True,True,13,True,0.0,0.3880559206008911,0.3880559206008911,0.0,True,PASS,
+attack,p2_r025_r2_s1_D1_S2,616.0,D1,2569.0,"FAAT, licit ratio 0.25",36,18ymAyfUxHZisxirMK4vdXK45NRjRoYY39,10,0,True,True,17,True,0.0,0.6623201370239258,0.6623201370239258,0.0,True,PASS,
+attack,p2_r025_r2_s1_D1_S2,618.0,D1,2569.0,"FAAT, licit ratio 0.25",36,193mJsVCqUKnFikUxBm1dCLVH25PPiMW9Y,14,0,True,True,17,True,0.0,0.6145966649055481,0.6145966649055481,0.0,True,PASS,
+attack,p2_r025_r2_s1_D1_S2,756.0,D1,2569.0,"FAAT, licit ratio 0.25",36,1F24U7cR1KPeK6xHQ5JtznP8Fm6Vmt7ncr,10,0,True,True,17,True,0.0,0.5774713158607483,0.5774713158607483,0.0,True,PASS,
+attack,p2_r025_r2_s1_D1_S2,1362.0,D1,2569.0,"FAAT, licit ratio 0.25",38,12bpZw4RGJKKnCMaCavWUyrRh9ebgWY76n,2,0,True,True,5,True,0.0,0.5020093321800232,0.5020093321800232,0.0,True,PASS,
+attack,p2_r025_r2_s1_D1_S2,1713.0,D1,2569.0,"FAAT, licit ratio 0.25",40,1E45YkdEWGsVHuNieu8G2tU8hbHFfhynPE,2,0,True,True,4,True,0.0,0.3919031918048858,0.39190319180488586,5.551115123125783e-17,True,PASS,
+attack,p2_r025_r2_s1_D1_S2,1749.0,D1,2569.0,"FAAT, licit ratio 0.25",40,1GuyzfcEEiUSft1DNninovVdxbqtXtSFAf,4,0,True,True,7,True,0.0,0.3527048528194427,0.35270485281944275,5.551115123125783e-17,True,PASS,
+attack,p2_r025_r2_s1_D1_S2,1821.0,D1,2569.0,"FAAT, licit ratio 0.25",40,1U57sLzkAMxjAzPiKksxNFktx4BENXLPv,3,0,True,True,6,True,0.0,0.1155295595526695,0.11552955955266953,2.7755575615628914e-17,True,PASS,
+attack,p2_r025_r2_s1_D1_S2,1841.0,D1,2569.0,"FAAT, licit ratio 0.25",41,13SwdtUmNLr2tqmbHup1DKxWeq5KLhupn5,2,0,True,True,5,True,0.0,0.3137153089046478,0.3137153089046478,0.0,True,PASS,
+attack,p2_r025_r2_s1_D1_S2,1973.0,D1,2569.0,"FAAT, licit ratio 0.25",42,12GuD4eQEdfSEB6bEQLzAPExXXqwZStgNK,4,0,True,True,3,True,0.0,0.6908838152885437,0.6908838152885437,0.0,True,PASS,
+attack,p2_r025_r2_s1_D1_S2,2187.0,D1,2569.0,"FAAT, licit ratio 0.25",42,1KDAow64UYTLfU1wadUGXuZjdAYP6aRuTa,3,0,True,True,8,True,0.0,0.2320137172937393,0.23201371729373932,2.7755575615628914e-17,True,PASS,
+attack,p2_r025_r2_s1_D1_S2,2253.0,D1,2569.0,"FAAT, licit ratio 0.25",43,1BiNSWUjgDMKg8eEhXwuompmfP26dmaB96,4,0,True,True,10,True,0.0,0.1792583167552948,0.1792583167552948,0.0,True,PASS,
+attack,p2_r025_r2_s1_D1_S2,2977.0,D1,2569.0,"FAAT, licit ratio 0.25",49,13Kg3PW7cW4QrBznPDiVBPic6xWdAjBhGU,9,0,True,True,11,True,0.0,0.3746132552623749,0.3746132552623749,0.0,True,PASS,
+attack,p2_r025_r2_s1_D4_S1,2434.0,D4,3613.0,"FAAT, licit ratio 0.25",44,1Po7J9mvUhRZh4wR7XPShEqpR8eYeVWhPy,2,0,True,True,2,True,0.0,0.0046161338686943,0.004616133868694305,5.204170427930421e-18,True,PASS,
+attack,p2_r025_r2_s1_D4_S2,55.0,D4,3613.0,"FAAT, licit ratio 0.25",35,153vgpYc8pVJ5vDP5Mcgkrb51ra5V6sbTh,3,0,True,True,8,True,0.0,0.2648018896579742,0.26480188965797424,5.551115123125783e-17,True,PASS,
+attack,p2_r025_r2_s1_D4_S2,681.0,D4,3613.0,"FAAT, licit ratio 0.25",36,1BbokzkpLp2jtrQHJ9dLYAFUYiD1W8RK4j,2,0,True,True,3,True,0.0,0.3367030918598175,0.3367030918598175,0.0,True,PASS,
+attack,p2_r025_r2_s1_D4_S2,1208.0,D4,3613.0,"FAAT, licit ratio 0.25",37,1Fcs4jQBNUWap5v5NBx5J8hNb89E5zhQq2,2,0,True,True,3,True,0.0,0.1083909943699836,0.10839099436998367,6.938893903907228e-17,True,PASS,
+attack,p2_r025_r2_s1_D4_S2,1222.0,D4,3613.0,"FAAT, licit ratio 0.25",37,1GG8qNryW6oW2BDDrMbDBA3yPqZCKAAWDq,2,0,True,True,3,True,0.0,0.3994244337081909,0.3994244337081909,0.0,True,PASS,
+attack,p2_r025_r2_s1_D4_S2,1677.0,D4,3613.0,"FAAT, licit ratio 0.25",40,1BmWKYfBGz7QNhBv2z2s2xFHsEPiem5Crm,3,0,True,True,3,True,0.0,0.5083726048469543,0.5083726048469543,0.0,True,PASS,
+attack,p2_r025_r2_s1_D4_S2,2429.0,D4,3613.0,"FAAT, licit ratio 0.25",44,1P2DUeMjtHwkpFj2g7fLJ32X5n79txxyTH,1,0,True,True,2,True,0.0,0.0377991162240505,0.03779911622405052,2.0816681711721685e-17,True,PASS,
+attack,p2_r025_r2_s1_D4_S2,2803.0,D4,3613.0,"FAAT, licit ratio 0.25",46,1JHGKHRHAPvViYNT1MmkVhEuTHXqbYHA1k,3,0,True,True,5,True,0.0,0.5861907005310059,0.5861907005310059,0.0,True,PASS,
+attack,p2_r025_r2_s1_D4_S2,2842.0,D4,3613.0,"FAAT, licit ratio 0.25",46,1Kx7X9m3Qz97asncKcaV761m5fpVHLMXeu,3,0,True,True,5,True,0.0,0.5861907005310059,0.5861907005310059,0.0,True,PASS,
+attack,p2_r025_r2_s1_D4_S2,2928.0,D4,3613.0,"FAAT, licit ratio 0.25",46,1QA77TrmiJQhUPDLUBAvoCx5LZmY7Gn4qT,5,0,True,True,7,True,0.0,0.6913310885429382,0.6913310885429382,0.0,True,PASS,
+licit augmentation,r010_p2_r1_s1,,D1,,,29,1GoCXfyAsNSr2KGLVqrPipHA4GVDP5zVyn,A1 A6,0,,,2,True,0.0,,,0.0,True,PASS,422.0
+licit augmentation,r025_p2_r1_s1,,D1,,,20,17i2r3WKEz1mWy1ucTgdeGJ4GY3TieivCp,A1 A4,0,,,3,True,0.0,,,0.0,True,PASS,739.0
+licit augmentation,r025_p2_r1_s1,,D1,,,29,1KRNC5vH54gmmcvhGkx22hqYoWWKzugd8C,A4 A6 A6,0,,,3,True,0.0,,,0.0,True,PASS,1771.0
+licit augmentation,r025_p2_r1_s1,,D1,,,7,1P3WeYDQgTeV3zjt9KAnEzUh3jPWQmmqag,A3 A4,0,,,4,True,0.0,,,0.0,True,PASS,4079.0
+licit augmentation,r025_p2_r1_s2,,D1,,,23,1CEMPT2B8zZNNQgpU9jp93oVwCRiBvtbph,A4,0,,,3,True,0.0,,,0.0,True,PASS,3982.0
+licit augmentation,r025_p2_r1_s2,,D1,,,21,1Ewa26vf8CRM6haUcbaHndAYrgGtZ2bR76,A4,0,,,3,True,0.0,,,0.0,True,PASS,4255.0
+licit augmentation,r025_p2_r1_s3,,D1,,,25,15dnAYeB2ruJ5awiB6K8JxBtUeF7R4eRcN,A1 A6 A4,0,,,4,True,0.0,,,0.0,True,PASS,1289.0
+licit augmentation,r025_p2_r2_s2,,D1,,,23,1G4jMS34XuxZyUFHsmGvZ4tvtwSWFZyEJV,A1 A6,0,,,2,True,0.0,,,0.0,True,PASS,108.0
+licit augmentation,r025_p2_r2_s2,,D1,,,21,1QDAuhm533yo2hUsHpdHua7YtZwaxPhx1Y,A4,0,,,2,True,0.0,,,0.0,True,PASS,556.0
+licit augmentation,r025_p2_r2_s3,,D1,,,21,1JaChT2SaCnutyWjHWca1vVoUh1V9PcBhm,A3 A6,0,,,2,True,0.0,,,0.0,True,PASS,237.0
+licit augmentation,r025_p2_r2_s3,,D1,,,24,1LjgZtRQTmcwGSuJgw1QWj4VHxGAZgKv3o,A1 A4,0,,,4,True,0.0,,,0.0,True,PASS,3130.0
+licit augmentation,r025_p3_r1_s1,,D1,,,13,1KoUzF3zeit7r6CqpVwZvwyLocqvRNrNBs,A4,0,,,2,True,0.0,,,0.0,True,PASS,1979.0
+licit augmentation,r025_p3_r2_s1,,D1,,,17,32DmCKgHVzAc3ErjVdvkmHNCadDvAAV8Wo,A1 A6 A4,0,,,3,True,0.0,,,0.0,True,PASS,1574.0
+licit augmentation,r050_p2_r1_s1,,D1,,,4,1k85R7ADJd5CQspTbhmjoEAMaLBXThKPk,A4,0,,,3,True,0.0,,,0.0,True,PASS,2548.0
+licit augmentation,r050_p2_r1_s1,,D1,,,4,1DvrSTfWi4DWaZJs8Lg9C77i4aij4qJ32R,A1,0,,,2,True,0.0,,,0.0,True,PASS,2850.0
+licit augmentation,r050_p2_r1_s1,,D1,,,26,17EHnATZ94JNKBZXfTeHGzz9hv9ewdfAjV,A1,0,,,2,True,0.0,,,0.0,True,PASS,6787.0
+licit augmentation,r050_p2_r1_s3,,D1,,,21,12y1gmDiT8EuTSVo6Y7KswMvtwVZHCuuWD,A4 A1 A2,0,,,4,True,0.0,,,0.0,True,PASS,3162.0
+licit augmentation,r050_p2_r1_s3,,D1,,,22,19RLjj2H1M35snuYDcykwmGnsqGkCSCYRP,A4 A5 A1,0,,,3,True,0.0,,,0.0,True,PASS,4810.0
+licit augmentation,r050_p2_r2_s1,,D1,,,23,1AcUME6U4jTvgmNBTdGGxj5PQg17SobgPW,A1 A6,0,,,2,True,0.0,,,0.0,True,PASS,2928.0
+licit augmentation,r050_p2_r2_s1,,D1,,,25,12pwuqZdWdnY2f5SDYU47CfJS3nEnwh5qP,A1 A4 A5,0,,,3,True,0.0,,,0.0,True,PASS,5286.0
+licit augmentation,r050_p2_r2_s1,,D1,,,25,151zrsTG8VmE8TBxaBasfPgSHzNetHz5u8,A4 A5 A5,0,,,2,True,0.0,,,0.0,True,PASS,7832.0
+licit augmentation,r050_p2_r2_s2,,D1,,,18,1F7TaUmPGHPhXZdBs5zmArm7XCEGmDtPBr,A1,0,,,2,True,0.0,,,0.0,True,PASS,584.0
+licit augmentation,r050_p2_r2_s2,,D1,,,29,38ziRGf8ZZcohtpcYqA8s8qn2F26sBfP2C,A1 A4,0,,,3,True,0.0,,,0.0,True,PASS,2446.0
+licit augmentation,r050_p2_r2_s2,,D1,,,22,1L1zMXrRF9JjVBcr5Y8XWpeymEfDkUqGGY,A1 A6 A6,0,,,2,True,0.0,,,0.0,True,PASS,3725.0
+licit augmentation,r050_p2_r2_s2,,D1,,,25,1JL2QKGovY79Z1kCYEREo3T5u2NbkRW26Y,A1,0,,,2,True,0.0,,,0.0,True,PASS,5017.0
+licit augmentation,r050_p2_r2_s2,,D1,,,21,1NBiwMuV1ixYWaJqssaR6ekXAzMUsUQDmy,A4,0,,,3,True,0.0,,,0.0,True,PASS,6732.0
+licit augmentation,r050_p2_r2_s3,,D1,,,25,18z2tL5QZ4mQBaTKZM9h8g465771H3Wbdk,A1,0,,,2,True,0.0,,,0.0,True,PASS,1509.0
+licit augmentation,r050_p2_r2_s3,,D1,,,25,1QJW8iKii29NKWHXD1Ae4on33hh5vogJ3F,A4 A2 A5,0,,,5,True,0.0,,,0.0,True,PASS,3703.0
+licit augmentation,r050_p2_r2_s3,,D1,,,2,1My9D4fTZgr2hd9dQwabbiDeiyXCg43Vvs,A4,0,,,3,True,0.0,,,0.0,True,PASS,4099.0
+licit augmentation,r050_p2_r2_s3,,D1,,,15,1Ji7WQimPZaJeX9Er7tWU6bNQo13aszmN7,A3 A2 A1,0,,,6,True,0.0,,,0.0,True,PASS,6685.0
+validation licit change,val_draws,,D1,,,31,15GLQjRXTrUEwpBbEW2bYjRHrvwQ7sxUzt,A4 A2 A5,0,,,1,True,0.0,,,0.0,True,PASS,147.0
+validation licit change,val_draws,,D1,,,31,18KeEYfHtJfN7vwF9bHYW4WeUdwfCfPTog,A3 A3 A5,0,,,1,True,0.0,,,0.0,True,PASS,306.0
+validation licit change,val_draws,,D1,,,31,1DWojCDxLJNuaG2kdNPWL8f8B5tA9rguHw,A1,0,,,1,True,0.0,,,0.0,True,PASS,544.0
+validation licit change,val_draws,,D1,,,31,1EVhwpVR1suJ8Lu8YJ67C2BMdMJb9PgioM,A1 A4,0,,,1,True,0.0,,,0.0,True,PASS,584.0
+validation licit change,val_draws,,D1,,,31,1FivVdCsNCXHmU9oUv559ZVJqiXZnovUzj,A1,0,,,1,True,0.0,,,0.0,True,PASS,662.0
+validation licit change,val_draws,,D1,,,31,1Kas2h7dPfbY3xTGBXSyGtpByjk3JM3YBz,A3,0,,,1,True,0.0,,,0.0,True,PASS,831.0
+validation licit change,val_draws,,D1,,,31,1MMPcto4vC3B1f1ASY7jb3rKXbRLbp57ff,A1 A6,0,,,1,True,0.0,,,0.0,True,PASS,903.0
+validation licit change,val_draws,,D1,,,31,1MMPcto4vC3B1f1ASY7jb3rKXbRLbp57ff,A3,0,,,1,True,0.0,,,0.0,True,PASS,905.0
+validation licit change,val_draws,,D1,,,32,17uwwt4hkNh9GhQG6iYsiCdb3tPq9LVhFo,A1,0,,,1,True,0.0,,,0.0,True,PASS,1540.0
+validation licit change,val_draws,,D1,,,32,1C3mghUyiTSSWGknVpDagdTdYhTDBRMNuB,A1 A4 A5,0,,,1,True,0.0,,,0.0,True,PASS,1713.0
+validation licit change,val_draws,,D1,,,32,1JdQFLot5QitYAirN1tt3xWkxs2wxnwJDh,A1 A1 A5,0,,,1,True,0.0,,,0.0,True,PASS,1957.0
+validation licit change,val_draws,,D1,,,32,1LgcF3C5qWN5bbKtY9zCCnnt3LpQ2FWNWZ,A3 A2 A6,0,,,1,True,0.0,,,0.0,True,PASS,2019.0
+validation licit change,val_draws,,D1,,,32,1PFfgYVLSANam1bvYiDKXecgmXaCLT4cse,A4 A1 A2,0,,,1,True,0.0,,,0.0,True,PASS,2117.0
+validation licit change,val_draws,,D1,,,33,12P9HQis2BP8wPV1yS6we7rTrcwiFUGWXh,A4,0,,,1,True,0.0,,,0.0,True,PASS,2437.0
+validation licit change,val_draws,,D1,,,33,141DyeeB2Bs3kUQTaRtLfTZyB9E6AyVnEF,A1,0,,,1,True,0.0,,,0.0,True,PASS,2584.0
+validation licit change,val_draws,,D1,,,33,17SHsjjwSZDQujaAJUzUcTT4Qh3Haw5ECL,A1,0,,,1,True,0.0,,,0.0,True,PASS,2846.0
+validation licit change,val_draws,,D1,,,33,1BVmBAchZzP2Uod7XEiuGJiSeAyF8EKvY4,A1 A6 A4,0,,,1,True,0.0,,,0.0,True,PASS,3201.0
+validation licit change,val_draws,,D1,,,33,1EacEMT76mt7rNbqCKNwAPU3uBmLkxnBax,A4,0,,,1,True,0.0,,,0.0,True,PASS,3423.0
+validation licit change,val_draws,,D1,,,33,1GwxxKDozbCcmg9UBjqYzz4brMxFaLPyXS,A1 A4,0,,,1,True,0.0,,,0.0,True,PASS,3583.0
+validation licit change,val_draws,,D1,,,33,1HNJvMYu2LadaK9et2ZhXExypJfgXMdfBT,A4 A4 A4,0,,,1,True,0.0,,,0.0,True,PASS,3606.0
+validation licit change,val_draws,,D1,,,33,1KXTHjGkazdcccr6d8esWedh23NYfgbDuL,A4 A1 A1,0,,,1,True,0.0,,,0.0,True,PASS,3746.0
+validation licit change,val_draws,,D1,,,33,1Q8BfQ3F2j3uPxWm1QDNt4XKJds4aLyqBe,A1 A6 A4,0,,,1,True,0.0,,,0.0,True,PASS,4119.0
+validation licit change,val_draws,,D1,,,34,16toprTVqs14zWqRsp6DSuCUrMN5eji2fG,A4,0,,,1,True,0.0,,,0.0,True,PASS,4751.0
+validation licit change,val_draws,,D1,,,34,1AmvzN5ewVj2H5SFcwvYap4kSKaF57dZ9,A1 A2,0,,,1,True,0.0,,,0.0,True,PASS,4964.0
+validation licit change,val_draws,,D1,,,34,1CgkqpVUrW55fEt8DgeWSWdq65z6vsJdjJ,A4 A1 A5,0,,,1,True,0.0,,,0.0,True,PASS,5073.0
+validation licit change,val_draws,,D1,,,34,1Fbia5wkPzXBVNXd5ndFu4synLmv69AdXR,A1,0,,,1,True,0.0,,,0.0,True,PASS,5261.0
+validation licit change,val_draws,,D1,,,34,1JbToMTqRPatkEx4NLvY8jnanvCvgjENDY,A4,0,,,1,True,0.0,,,0.0,True,PASS,5422.0
+validation licit change,val_draws,,D1,,,34,1KiGHLHvwvNwm8fndJS6DwsDny4jgqu2HP,A1,0,,,1,True,0.0,,,0.0,True,PASS,5499.0
+validation licit change,val_draws,,D1,,,34,1iuBuFqMnmVTZMZgNn4UZRYXc2gfR8qtv,A4 A1 A4,0,,,1,True,0.0,,,0.0,True,PASS,5768.0
+validation licit change,val_draws,,D1,,,34,39NN62o37suMYR3yWjZwigKuUXu4briATC,A1 A6 A6,0,,,1,True,0.0,,,0.0,True,PASS,5830.0

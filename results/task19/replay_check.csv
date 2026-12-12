@@ -1,0 +1,63 @@
+part,run,attack_id,model,rule,step,address,operations,checker_violations,new_tx_equal,fee_equal,edges_equal,donors_equal,n_rows,rows_equal,max_abs_row_diff,score_saved,score_replay,score_abs_diff,evades_saved,evades_replay,decisions_equal,result
+1,p3_v2r2_p3_S2,1499,V2-FAAT,D1,29,16vfRqTJmfzZXX6chE7LNtEgRiZmLF53ej,5,0,True,True,True,True,9,True,0.0,0.0483268164098262,0.04832681640982628,7.632783294297951e-17,True True True,True True True,True,PASS
+1,p3_v2r2_p3_S2,2564,V2-FAAT,D1,34,13whdEy4U8ydVF5F1ETPfB8m9FvH7C3Ma9,5,0,True,True,True,True,8,True,0.0,0.5204269289970398,0.5204269289970398,0.0,True True True,True True True,True,PASS
+1,p3_v2r2_p3_S2,2805,V2-FAAT,D1,34,1PrfmMCcvSudPM2yXm97SYsApHXcwicNZg,5,0,True,True,True,True,7,True,0.0,0.4497585296630859,0.44975852966308594,5.551115123125783e-17,True True True,True True True,True,PASS
+1,p3_csxgb_p3_S1,124,CS-XGBoost,D1,25,14eRD5awwfdGTHnANF9V1eZxTstpyV2A4h,4,0,True,True,True,True,4,True,0.0,0.7630580067634583,0.7630580067634583,0.0,True True False,True True False,True,PASS
+1,p3_csxgb_p3_S1,653,CS-XGBoost,D1,25,1JagTwGEda9DNJLRXwUoEHg1vY9YBYVBiM,2,0,True,True,True,True,2,True,0.0,0.4808339476585388,0.4808339476585388,0.0,True True True,True True True,True,PASS
+1,p3_csxgb_p3_S2,86,CS-XGBoost,D1,25,13oxPxDyosVC89BTqoezURRYjNmqfyLad4,2,0,True,True,True,True,4,True,0.0,0.3587085902690887,0.35870859026908875,5.551115123125783e-17,True True True,True True True,True,PASS
+1,p3_xgb_p3_S1,32,XGBoost,D1,25,12nePrYP4hdz3eqj9AgmWkVmm2VyP5u7aX,5,0,True,True,True,True,4,True,0.0,0.1364114880561828,0.13641148805618286,5.551115123125783e-17,True True True,True True True,True,PASS
+1,p3_xgb_p3_S1,2414,XGBoost,D1,32,1HFLQgbv4fYXPv861JwpH8sDCohsWDANi6,3,0,True,True,True,True,6,True,0.0,0.0141310207545757,0.01413102075457573,2.949029909160572e-17,True True True,True True True,True,PASS
+1,p3_xgb_p3_S2,410,XGBoost,D1,25,1CgDesxpKR91QLfVY99rMnKSUhfbYxXjng,2,0,True,True,True,True,3,True,0.0,0.1703351289033889,0.17033512890338898,8.326672684688674e-17,True True True,True True True,True,PASS
+1,p3_rf_p3_S1,953,RF,D1,26,18ZV5e3CGGit856wuocVzgdodujcJm6hRQ,3,0,True,True,True,True,7,True,0.0,0.1598038813038813,0.15980388130388132,2.7755575615628914e-17,True True True,True True True,True,PASS
+1,p3_rf_p3_S1,1147,RF,D1,26,1Ha7qh8yPe265UfymJp8utuykJJexnKKt2,3,0,True,True,True,True,7,True,0.0,0.1286343656343656,0.12863436563436562,2.7755575615628914e-17,True True True,True True True,True,PASS
+1,p3_rf_p3_S1,1254,RF,D1,26,1P8zz2moNYTnzXLw5BRZLsfQZNfZqTPnSS,3,0,True,True,True,True,7,True,0.0,0.1286343656343656,0.12863436563436562,2.7755575615628914e-17,True True True,True True True,True,PASS
+2,p2_v2r2_D3_S1,2263,V2-FAAT,D3,42,1P8KDoSrdjQfNTnmrmHpdM32R1C6WTABGR,4,0,True,True,True,True,7,True,0.0,0.6500346064567566,0.6500346064567566,0.0,True False False,True False False,True,PASS
+2,p2_v2r2_D3_S2,1460,V2-FAAT,D3,38,1CasxCZiJdqqGMpN3Dxs5hG8RC2tXxK1dv,4,0,True,True,True,True,8,True,0.0,0.4066437184810638,0.40664371848106384,5.551115123125783e-17,True True True,True True True,True,PASS
+2,p2_csxgb_D3_S1,303,CS-XGBoost,D3,35,1J5Mbcrt58pTk9JqXALShiJGkrJu7dDs1q,2,0,True,True,True,True,4,True,0.0,0.3368649482727051,0.3368649482727051,0.0,True True False,True True False,True,PASS
+2,p2_csxgb_D3_S1,2471,CS-XGBoost,D3,44,1BKZFEHbb7kShbczAq4JV4nRVwWTxmN69D,2,0,True,True,True,True,4,True,0.0,0.355132907629013,0.35513290762901306,5.551115123125783e-17,True True False,True True False,True,PASS
+2,p2_xgb_D3_S2,2691,XGBoost,D3,46,14eyAQbxMmbE54nZh9QxEyR9izgJa8rdC2,4,0,True,True,True,True,9,True,0.0,0.0028012571856379,0.002801257185637951,5.074066167232161e-17,True True True,True True True,True,PASS
+2,p2_rf_D3_S2,3203,RF,D3,49,1EjBi9SP8yTSnYPPrSoopKbrk46wwjBf4n,3,0,True,True,True,True,7,True,0.0,0.219695939507116,0.21969593950711608,8.326672684688674e-17,True True True,True True True,True,PASS
+2,p2_v2r2_D4_S2,1197,V2-FAAT,D4,37,1DgGVRTzUUiBn98r3gv22Q1zhmZMSJvibk,4,0,True,True,True,True,3,True,0.0,0.4301498234272003,0.4301498234272003,0.0,True True False,True True False,True,PASS
+2,p2_v2r2_D4_S2,3073,V2-FAAT,D4,49,13Kg3PW7cW4QrBznPDiVBPic6xWdAjBhGU,2,0,True,True,True,True,2,True,0.0,0.3334153294563293,0.33341532945632935,5.551115123125783e-17,True True True,True True True,True,PASS
+2,p2_csxgb_D4_S1,3158,CS-XGBoost,D4,48,1DEYkHJr5RRR3ujPbZEefpnSwVSA2P6oYZ,5,0,True,True,True,True,11,True,0.0,0.0008072243654169,0.0008072243654169142,1.4203048459560108e-17,True True True,True True True,True,PASS
+2,p2_csxgb_D4_S2,2303,CS-XGBoost,D4,42,1MKdhsmsD859aiGJcuxoWF6yfv9jWhpwfx,1,0,True,True,True,True,2,True,0.0,0.0505094118416309,0.050509411841630936,3.469446951953614e-17,True True True,True True True,True,PASS
+2,p2_xgb_D4_S1,3203,XGBoost,D4,49,13BM5YPMJR9zcGCc7mL6g7hQuzVBTh1U4g,1,0,True,True,True,True,2,True,0.0,0.0052948179654777,0.005294817965477705,5.204170427930421e-18,True True True,True True True,True,PASS
+2,p2_rf_D4_S1,3154,RF,D4,49,188GgG8sMwBcgKyZ134EqjyFZqRxTNskcn,2,0,True,True,True,True,2,True,0.0,0.1182230719574069,0.11822307195740699,8.326672684688674e-17,True True True,True True True,True,PASS
+2,p2_v2r2_D5_S2,1781,V2-FAAT,D5,40,1FktjjJY6rXwgViX42Qxk3J3v1v22Rxw8b,2,0,True,True,True,True,3,True,0.0,0.2424826025962829,0.24248260259628296,5.551115123125783e-17,True True True,True True True,True,PASS
+2,p2_v2r2_D5_S2,2174,V2-FAAT,D5,42,1FJoDkZdhQAB4hsDG3CBGMHb2UxLod59Xv,5,0,True,True,True,True,8,True,0.0,0.3162627518177032,0.31626275181770325,5.551115123125783e-17,True True True,True True True,True,PASS
+2,p2_csxgb_D5_S1,179,CS-XGBoost,D5,35,1C7pvayTBznhyti6BU8Jd3XKy9P1BRMV94,2,0,True,True,True,True,4,True,0.0,0.1150383576750755,0.11503835767507553,2.7755575615628914e-17,True True True,True True True,True,PASS
+2,p2_csxgb_D5_S2,2568,CS-XGBoost,D5,44,1MUMv9YPXhUgbiu2EUc4hVomTxRdUe7AC3,2,0,True,True,True,True,6,True,0.0,0.096108578145504,0.096108578145504,0.0,True True True,True True True,True,PASS
+2,p2_xgb_D5_S2,1317,XGBoost,D5,37,1LYxRBv6exkzmDjjEF3hXiswkYR9dwvzs1,4,0,True,True,True,True,9,True,0.0,0.1051091998815536,0.10510919988155365,5.551115123125783e-17,True True True,True True True,True,PASS
+2,p2_rf_D5_S2,676,RF,D5,36,1BHdgcqpvb8ck5BGkM9Pd8wxymKgerHuwR,2,0,True,True,True,True,4,True,0.0,0.2613668923668925,0.2613668923668925,0.0,True True True,True True True,True,PASS
+2,p2_xgb_D1_S1,2854,XGBoost,D1,46,1CDeRBka4j8RttRsBtz2Wd26zNDwrDoMHy,4,0,True,True,True,True,5,True,0.0,0.2895617485046386,0.28956174850463867,5.551115123125783e-17,True False False,True False False,True,PASS
+2,p2_rf_D1_S1,3252,RF,D1,49,1KqfiwYdJbWiaE5DSUuHCW93Lfb94ynFqS,8,0,True,True,True,True,18,True,0.0,0.1606417777876697,0.16064177778766972,2.7755575615628914e-17,True True True,True True True,True,PASS
+3,p3_draws,234,all four,D1,35,1z1w6RhbTpFNpqncyHQgfWv78mNYk2H88,3,0,True,True,,,1,True,0.0,,,1.1102230246251565e-16,,,True,PASS
+3,p3_draws,250,all four,D1,35,35gs63AM9UV3DzN7GM2cSgLWcrHwkRXMwe,3,0,True,True,,,1,True,0.0,,,5.551115123125783e-17,,,True,PASS
+3,p3_draws,276,all four,D1,35,3FgfqGJtCfAT4fryhnot39PiCkGScXCgNp,3,0,True,True,,,1,True,0.0,,,5.551115123125783e-17,,,True,PASS
+3,p3_draws,368,all four,D1,36,13uZJsCMBqwKgQ6oFbLU8ZkZQnJ9Y7GbhH,2,0,True,True,,,1,True,0.0,,,1.1102230246251565e-16,,,True,PASS
+3,p3_draws,867,all four,D1,36,3JteMAbWe5ToegSKrZbJDpkLQep5oNxPAs,3,0,True,True,,,1,True,0.0,,,4.163336342344337e-17,,,True,PASS
+3,p3_draws,1483,all four,D1,39,1tQoeZEAmQdk3yE9M8rRfoz7vntqKDeuL,2,0,True,True,,,1,True,0.0,,,9.71445146547012e-17,,,True,PASS
+3,p3_draws,2185,all four,D1,41,19to9yxJ1EjpNnzApYD6uYR2yVx55UhJzi,1,0,True,True,,,1,True,0.0,,,9.725293487194975e-17,,,True,PASS
+3,p3_draws,2520,all four,D1,42,15iYdpANw6fHGA6KsdJGyeC91k7Ysop1bX,2,0,True,True,,,1,True,0.0,,,1.3877787807814457e-17,,,True,PASS
+3,p3_draws,2687,all four,D1,42,1DUttUuxmQFnykwcA3ibXxF9nkpqW3gau5,2,0,True,True,,,1,True,0.0,,,6.245004513516506e-17,,,True,PASS
+3,p3_draws,2711,all four,D1,42,1EuJxt9fjUK228QKDJYZzhXgHrjqBat3vA,2,0,True,True,,,1,True,0.0,,,1.1102230246251565e-16,,,True,PASS
+3,p3_draws,2939,all four,D1,42,382TRvyQ1Z3tUN6sAiSBoeRqwgQBaafthu,3,0,True,True,,,1,True,0.0,,,5.551115123125783e-17,,,True,PASS
+3,p3_draws,3052,all four,D1,43,144aQdjQ5WGpmuowdMo7gb6QdWXJDp2AbS,1,0,True,True,,,1,True,0.0,,,0.0,,,True,PASS
+3,p3_draws,3053,all four,D1,43,144aQdjQ5WGpmuowdMo7gb6QdWXJDp2AbS,1,0,True,True,,,1,True,0.0,,,1.1102230246251565e-16,,,True,PASS
+3,p3_draws,3198,all four,D1,43,1FAKm9pE4SfW9gSo7JQ284tyMFxoDmYJnK,1,0,True,True,,,1,True,0.0,,,9.367506770274758e-17,,,True,PASS
+3,p3_draws,3512,all four,D1,44,17npWu2H1mYxyBV1JBqQJK9n8v5wv3L1yf,2,0,True,True,,,1,True,0.0,,,2.7755575615628914e-17,,,True,PASS
+3,p3_draws,3721,all four,D1,44,1L6LjsKzcKJX7hzUU883iVi2vAaRTdRDsw,2,0,True,True,,,1,True,0.0,,,1.1102230246251565e-16,,,True,PASS
+3,p3_draws,3727,all four,D1,44,1LCExH81Bbbd1UfmvnGypfRjtBoXsJURf9,3,0,True,True,,,1,True,0.0,,,8.847089727481716e-17,,,True,PASS
+3,p3_draws,3771,all four,D1,44,1P4evE8X8NWkPLs8vUwUPB7owCLkFSQ37t,2,0,True,True,,,1,True,0.0,,,8.326672684688674e-17,,,True,PASS
+3,p3_draws,4524,all four,D1,46,17kzMN3RasD6PNosfHWQpV2ZzST6xBfJPH,3,0,True,True,,,1,True,0.0,,,0.0,,,True,PASS
+3,p3_draws,4617,all four,D1,46,1HL5QGZTFSGYPn9FU44iBnW6jhm9aamz58,2,0,True,True,,,1,True,0.0,,,1.1102230246251565e-16,,,True,PASS
+3,p3_draws,4735,all four,D1,46,3K6aEt4faE2XNZXYxTkzw12GmUo3qKN3mT,2,0,True,True,,,1,True,0.0,,,0.0,,,True,PASS
+3,p3_draws,4916,all four,D1,47,1AxtAN6tUxSaMuHMhDib12xnjr6wuz4Fur,3,0,True,True,,,1,True,0.0,,,8.326672684688674e-17,,,True,PASS
+3,p3_draws,5461,all four,D1,48,1HYM8hoewC7rd7pNihufMBvGT7LWUZ7BnY,3,0,True,True,,,1,True,0.0,,,7.45931094670027e-17,,,True,PASS
+3,p3_draws,5645,all four,D1,48,37LJb3qgAaeuRYq37HLMEFWaJKQ9yuitPH,1,0,True,True,,,1,True,0.0,,,6.705790436822845e-17,,,True,PASS
+3,p3_draws,5718,all four,D1,48,3KuWVHRYpH1rrDpc7cGa1KmikPTN1Nz1zv,2,0,True,True,,,1,True,0.0,,,1.1102230246251565e-16,,,True,PASS
+3,p3_draws,5789,all four,D1,49,15BYpmzSXg8D8mvZT9D3ZB8FTFMDwPsCFo,2,0,True,True,,,1,True,0.0,,,9.020562075079397e-17,,,True,PASS
+3,p3_draws,5798,all four,D1,49,16Q7btnrjBBZuzxXeHNpB5LUt42r5Kd8ni,3,0,True,True,,,1,True,0.0,,,9.8879238130678e-17,,,True,PASS
+3,p3_draws,5839,all four,D1,49,1A4QfFnhxf3Metyn7xkKdreFaEhbGuyw8,2,0,True,True,,,1,True,0.0,,,1.1102230246251565e-16,,,True,PASS
+3,p3_draws,5908,all four,D1,49,1K8EwcM4HTJfLr6j9HESaaqNGejdh7cGqh,3,0,True,True,,,1,True,0.0,,,1.1102230246251565e-16,,,True,PASS
+3,p3_draws,5988,all four,D1,49,3LTqaJDuG1QG5wDwXPsAC9tfs9v7faLSqD,1,0,True,True,,,1,True,0.0,,,5.551115123125783e-17,,,True,PASS
